@@ -50,15 +50,6 @@ const PrimaryCTA = ({
 function Landing() {
   return (
     <main className="relative min-h-screen bg-background text-foreground">
-      {/* top hairline */}
-      <header className="border-b border-border">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-5 sm:px-8">
-          <span className="font-mono text-sm font-medium tracking-tight text-foreground">
-            WDAY<span className="text-muted-foreground">.</span>
-          </span>
-        </div>
-      </header>
-
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-border">
         <div
