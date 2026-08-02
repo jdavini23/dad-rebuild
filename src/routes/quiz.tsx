@@ -8,6 +8,7 @@ import {
   computeResult,
   computeScores,
   computeSeverity,
+  protocolPdfPath,
   severityBand,
   type DepletionType,
   type SeverityBand,
@@ -288,7 +289,8 @@ function EmailScreen({
         where should we send your 14-day protocol?
       </h1>
       <p className="rise rise-3 mt-6 text-base text-muted-foreground sm:text-lg">
-        you'll see your type on the next screen too. the protocol lands in your inbox.
+        your type is on the next screen, and the protocol downloads right there. we'll send a copy
+        to your inbox to keep.
       </p>
 
       <form onSubmit={onSubmit} className="rise rise-4 mt-10 space-y-4">
@@ -392,6 +394,33 @@ function ResultScreen({
           </ul>
         </Block>
 
+        {/* The moment of highest intent is right here, not in an inbox three
+            minutes from now — so the PDF is one tap away and the email is the
+            copy they keep, not the gate they wait behind. */}
+        <div className="rounded-md border border-border bg-card p-6 sm:p-8">
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
+            your protocol, in full
+          </p>
+          <p className="mt-4 text-2xl font-semibold leading-tight tracking-[-0.02em] text-foreground sm:text-3xl">
+            the 14-day rebuild for {r.name}.
+          </p>
+          <p className="mt-4 text-base leading-relaxed text-foreground/90">
+            eight pages. your three non-negotiables, what to do on each of the fourteen days, and a
+            box to tick every night.
+          </p>
+          <a
+            href={protocolPdfPath(type)}
+            download
+            className="cta group mt-6 inline-flex items-center justify-center gap-3 bg-accent px-6 py-4 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
+            style={{ minHeight: 48 }}
+          >
+            <span>download the pdf</span>
+            <span aria-hidden="true" className="cta-arrow">
+              →
+            </span>
+          </a>
+        </div>
+
         <div className="rounded-md border border-border bg-card p-6 sm:p-8">
           <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
             share this
@@ -423,7 +452,7 @@ function ResultScreen({
         </div>
 
         <p className="text-center font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
-          results also sent to your inbox
+          a copy is also on its way to your inbox
         </p>
       </div>
     </section>

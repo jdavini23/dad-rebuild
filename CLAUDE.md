@@ -63,6 +63,21 @@ Radii are `6 / 12 / 16px`, except `.cta` buttons which are fully-rounded pills.
 All tokens are CSS custom properties in `src/styles.css`. The `.rise` / `.rise-N`
 classes add staggered fade-in-up animations.
 
+**14-day rebuild PDFs:** `public/protocols/wday-<type>-14-day-rebuild.pdf` — one
+8-page PDF per depletion type, downloaded from the result screen and (once the
+webhook is live) linked from the ConvertKit incentive email. Rebuild with
+`bun run design/build-protocols.ts`. Day-by-day copy is in
+`design/protocol-content.ts`; the three non-negotiables come from `RESULTS` in
+`quiz-data.ts` so the PDF and the result screen can't diverge. Fonts are
+inlined from `design/fonts/geist-embed.css` (delete it to re-pull from Google
+Fonts) — headless Chromium doesn't inherit a proxy, so the render is
+deliberately hermetic. Those faces must stay **static per-weight `.ttf`
+instances**, which is why the fetch sends a pre-woff2 user agent: Geist on
+Google Fonts is a variable font, Skia can't embed a variable instance, and it
+falls back to Type 3 glyph procedures that Chrome renders fine and Apple
+Preview renders as blank pages. The build hard-fails on a page that overflows
+11in, on any `/Type3` in the output, and on a missing `/FontFile2`.
+
 **Social card:** `public/og.png` (1200×630) is a render of `design/og-card.html`
 — edit the HTML and re-render, don't edit the PNG. Regeneration steps are in a
 comment at the top of that file. Its dimensions are declared in
