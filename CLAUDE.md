@@ -71,8 +71,12 @@ webhook is live) linked from the ConvertKit incentive email. Rebuild with
 `quiz-data.ts` so the PDF and the result screen can't diverge. Fonts are
 inlined from `design/fonts/geist-embed.css` (delete it to re-pull from Google
 Fonts) — headless Chromium doesn't inherit a proxy, so the render is
-deliberately hermetic. The build hard-fails on a page that overflows 11in or a
-font that didn't embed.
+deliberately hermetic. Those faces must stay **static per-weight `.ttf`
+instances**, which is why the fetch sends a pre-woff2 user agent: Geist on
+Google Fonts is a variable font, Skia can't embed a variable instance, and it
+falls back to Type 3 glyph procedures that Chrome renders fine and Apple
+Preview renders as blank pages. The build hard-fails on a page that overflows
+11in, on any `/Type3` in the output, and on a missing `/FontFile2`.
 
 **Social card:** `public/og.png` (1200×630) is a render of `design/og-card.html`
 — edit the HTML and re-render, don't edit the PNG. Regeneration steps are in a
