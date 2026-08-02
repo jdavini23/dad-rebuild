@@ -5,13 +5,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-npm run dev        # start dev server (Vite)
-npm run build      # production build → emits .vercel/output/ (Vercel preset)
-npm run lint       # ESLint
-npm run format     # Prettier
+bun install        # bun.lock is the committed lockfile — do not use npm install
+bun run dev        # start dev server (Vite)
+bun run build      # production build → emits .vercel/output/ (Vercel preset)
+bun run lint       # ESLint (Prettier runs through eslint-plugin-prettier)
+bun run format     # Prettier
 ```
 
-There are no tests in this project.
+`bun.lock` is the only lockfile committed. Installing with npm resolves fresh
+versions and bypasses the 24h supply-chain guard in `bunfig.toml`.
+
+There are no tests in this project. `npm run lint` is the gate — it fails on
+Prettier violations, so run `bun run lint -- --fix` before committing.
 
 ## Architecture
 
@@ -27,11 +32,42 @@ There are no tests in this project.
 
 ## Application
 
-"The Depleted Dad Diagnostic" — a 12-question quiz that scores users into one of four depletion archetypes (ghost, engine, bouncer, sleeper) and emails them a 14-day rebuild protocol via ConvertKit.
+"Which Dad Are You" (WDAY) — an 11-question quiz that scores users into one of
+four depletion archetypes (ghost, engine, bouncer, sleeper) and emails them a
+14-day rebuild protocol via ConvertKit.
 
 **Key files:**
-- `src/lib/quiz-data.ts` — all quiz questions, result copy, scoring logic (`computeScores`, `computeResult`), and the ConvertKit webhook URL (`CONVERTKIT_WEBHOOK_URL` — replace `REPLACE_ME` with the real form ID before going live).
+- `src/lib/quiz-data.ts` — all quiz questions, result copy, scoring, and the ConvertKit webhook URL.
 - `src/routes/quiz.tsx` — full quiz flow: question screens → email capture → result screen. State machine driven by `step: number | "email" | "result"`.
 - `src/routes/index.tsx` — landing page with CTA linking to `/quiz`.
+- `src/lib/site.ts` — `SITE_URL` / `absoluteUrl()` / `OG_IMAGE`. Every `og:*` and `canonical` tag must go through these; scrapers do not resolve relative paths. Override the origin with `VITE_SITE_URL` (see `.env.example`).
 
-**Design system:** Dark-only, no light mode. Font is Space Grotesk (Google Fonts). Accent color is an orange oklch value (`--accent`). Border-radius is minimal (0–4px). All tokens are defined as CSS custom properties in `src/styles.css`. The `.rise` / `.rise-N` CSS classes add staggered fade-in-up animations to page elements.
+**Scoring:** two outputs. **Type** — each answer adds points to one archetype,
+highest total wins, ties break by most-selected type then the fixed priority
+`bouncer > ghost > sleeper > engine`. **Severity** — the sum of all type points,
+banded by `severityBand()`. The `managing` option on every question except Q8
+scores 0, so it never produces a type and only pulls severity down. Full spec in
+`quiz-questions.md` and `quiz-scoring.md`; keep those in sync when the quiz
+changes.
+
+> **Not live yet:** `CONVERTKIT_WEBHOOK_URL` is still `REPLACE_ME`. The POST in
+> `quiz.tsx` uses `mode: "no-cors"` with an empty catch, so a bad endpoint fails
+> silently and the lead is lost with no error surfaced. Replace the form ID
+> before sending any traffic.
+
+**Design system:** Light-only, no dark mode — a near-white `#fafafa` canvas with
+near-black `#171717` ink. Font is Geist / Geist Mono (Google Fonts). `--accent`
+maps to the same ink as `--foreground`, so CTAs and markers stay monochrome; the
+only color on the site is the `.hero-mesh` gradient behind the landing headline.
+Radii are `6 / 12 / 16px`, except `.cta` buttons which are fully-rounded pills.
+All tokens are CSS custom properties in `src/styles.css`. The `.rise` / `.rise-N`
+classes add staggered fade-in-up animations.
+
+**Social card:** `public/og.png` (1200×630) is a render of `design/og-card.html`
+— edit the HTML and re-render, don't edit the PNG. Regeneration steps are in a
+comment at the top of that file. Its dimensions are declared in
+`og:image:width` / `og:image:height`, so keep them in sync.
+
+**Unused scaffolding:** all ~50 components in `src/components/ui/`, `src/hooks/`,
+and `src/lib/api/example.functions.ts` are unreferenced. Tree-shaking keeps them
+out of the bundle. Prefer deleting over extending them.

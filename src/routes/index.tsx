@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { absoluteUrl } from "@/lib/site";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -15,11 +17,11 @@ export const Route = createFileRoute("/")({
         content: "find out which dad you are in 3 minutes. get a 14-day rebuild protocol.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: absoluteUrl("/") },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#fafafa" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/") }],
   }),
   component: Landing,
 });
@@ -43,7 +45,9 @@ const PrimaryCTA = ({
     style={{ minHeight: 48 }}
   >
     <span>{children}</span>
-    <span aria-hidden="true" className="cta-arrow text-lg">→</span>
+    <span aria-hidden="true" className="cta-arrow text-lg">
+      →
+    </span>
   </a>
 );
 
@@ -69,7 +73,8 @@ function Landing() {
           </h1>
 
           <p className="rise rise-3 mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            find out which kind of depleted you are, and get a 14-day plan to start rebuilding. three minutes, eleven questions.
+            find out which kind of depleted you are, and get a 14-day plan to start rebuilding.
+            three minutes, eleven questions.
           </p>
 
           <div className="rise rise-4 mt-10 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
@@ -87,7 +92,8 @@ function Landing() {
           <Eyebrow>what you walk away with</Eyebrow>
 
           <p className="mt-6 max-w-2xl text-xl leading-snug text-foreground sm:text-2xl">
-            in three minutes, you'll know what's actually draining you. that's more than most dads ever stop to find out.
+            in three minutes, you'll know what's actually draining you. that's more than most dads
+            ever stop to find out.
           </p>
 
           <ul className="mt-10 grid gap-4 sm:grid-cols-3">
@@ -102,7 +108,7 @@ function Landing() {
               },
               {
                 lead: "a 14-day rebuild.",
-                body: "three small daily things, built for your type. not \"sleep more, drink water.\" the actual first steps back.",
+                body: 'three small daily things, built for your type. not "sleep more, drink water." the actual first steps back.',
               },
             ].map((item, i) => (
               <li key={i} className="rounded-md border border-border bg-card p-6 sm:p-7">
@@ -128,14 +134,18 @@ function Landing() {
               "run the fourteen days. notice what changes.",
             ].map((t, i) => (
               <li key={i} className="flex gap-4 text-foreground">
-                <span aria-hidden="true" className="mt-[11px] block h-px w-6 flex-shrink-0 bg-foreground" />
+                <span
+                  aria-hidden="true"
+                  className="mt-[11px] block h-px w-6 flex-shrink-0 bg-foreground"
+                />
                 <span>{t}</span>
               </li>
             ))}
           </ul>
 
           <p className="mt-10 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            no journaling. no inner work. no overhauling your whole life. a clear read on what's wrong, and a place to start.
+            no journaling. no inner work. no overhauling your whole life. a clear read on what's
+            wrong, and a place to start.
           </p>
         </div>
       </section>
@@ -152,7 +162,10 @@ function Landing() {
               "dads who don't want therapy or another podcast. they want to know what's wrong and what to do monday morning.",
             ].map((t, i) => (
               <li key={i} className="flex gap-4 text-foreground">
-                <span aria-hidden="true" className="mt-[11px] block h-px w-6 flex-shrink-0 bg-foreground" />
+                <span
+                  aria-hidden="true"
+                  className="mt-[11px] block h-px w-6 flex-shrink-0 bg-foreground"
+                />
                 <span>{t}</span>
               </li>
             ))}
@@ -161,7 +174,8 @@ function Landing() {
           <hr className="my-10 border-t border-border" />
 
           <p className="text-base text-muted-foreground sm:text-lg">
-            <span className="font-medium text-foreground">not for:</span> dads looking for validation, or one more thing to listen to instead of doing the thing.
+            <span className="font-medium text-foreground">not for:</span> dads looking for
+            validation, or one more thing to listen to instead of doing the thing.
           </p>
         </div>
       </section>
@@ -173,9 +187,18 @@ function Landing() {
 
           <div className="mt-10 max-w-3xl space-y-5 text-xl leading-snug text-foreground sm:text-2xl">
             <p>i built this because i needed it.</p>
-            <p className="border-l-2 border-foreground pl-5 font-medium text-foreground">most dad advice is written for moms, or by people who've never been this specific kind of tired.</p>
-            <p>this is the thing i wish someone had handed me at 11pm, when i looked in the mirror and didn't know the guy looking back.</p>
-            <p>no guru. no program. just a Dad who's been in the hole, handing you what helped him climb out.</p>
+            <p className="border-l-2 border-foreground pl-5 font-medium text-foreground">
+              most dad advice is written for moms, or by people who've never been this specific kind
+              of tired.
+            </p>
+            <p>
+              this is the thing i wish someone had handed me at 11pm, when i looked in the mirror
+              and didn't know the guy looking back.
+            </p>
+            <p>
+              no guru. no program. just a Dad who's been in the hole, handing you what helped him
+              climb out.
+            </p>
           </div>
         </div>
       </section>
@@ -185,7 +208,8 @@ function Landing() {
         <div className="mx-auto max-w-5xl px-5 py-24 text-center sm:px-8 sm:py-32">
           <Eyebrow>find out what's draining you</Eyebrow>
           <h2 className="mx-auto mt-6 max-w-3xl text-3xl font-semibold leading-tight tracking-[-0.025em] sm:text-5xl">
-            three minutes from now, you'll know your type and you'll have your first fourteen days. that's the whole start.
+            three minutes from now, you'll know your type and you'll have your first fourteen days.
+            that's the whole start.
           </h2>
           <div className="mt-10 flex justify-center">
             <PrimaryCTA className="w-full sm:w-auto">show me my type</PrimaryCTA>
@@ -218,7 +242,9 @@ function StickyMobileBar() {
           style={{ minHeight: 48 }}
         >
           <span>show me what's draining me</span>
-          <span aria-hidden="true" className="cta-arrow">→</span>
+          <span aria-hidden="true" className="cta-arrow">
+            →
+          </span>
         </a>
       </div>
     </div>
