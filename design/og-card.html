@@ -1,0 +1,186 @@
+<!doctype html>
+<!--
+  Source for public/og.png — the social share card.
+
+  This is the card's only source of truth; public/og.png is a render of it.
+  When the landing headline, the type names, or the question count change,
+  edit this file and re-render so the unfurl doesn't drift from the site.
+
+  Regenerate (any headless browser works; viewport must be exactly 1200x630,
+  which is the size declared in the og:image:width/height tags):
+
+    npx playwright-core screenshot \
+      --browser chromium --viewport-size 1200,630 \
+      design/og-card.html public/og.png
+
+  Wait for webfonts before shooting — a fallback-font render is the one failure
+  mode that looks fine locally and wrong everywhere else.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+      }
+
+      body {
+        position: relative;
+        overflow: hidden;
+        background: #fafafa;
+        color: #171717;
+        font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* the landing page's hero mesh, pulled to the top-right so it reads as
+         an accent behind the type rather than a wash over the whole card */
+      .mesh {
+        position: absolute;
+        top: -180px;
+        right: -140px;
+        width: 720px;
+        height: 620px;
+        opacity: 0.55;
+        filter: blur(40px);
+        background:
+          radial-gradient(38% 44% at 22% 34%, rgba(0, 124, 240, 0.34), transparent 68%),
+          radial-gradient(36% 42% at 46% 20%, rgba(0, 223, 216, 0.3), transparent 68%),
+          radial-gradient(40% 48% at 66% 40%, rgba(121, 40, 202, 0.3), transparent 68%),
+          radial-gradient(34% 42% at 84% 24%, rgba(255, 0, 128, 0.28), transparent 68%),
+          radial-gradient(38% 46% at 92% 66%, rgba(249, 203, 40, 0.26), transparent 68%);
+      }
+
+      .frame {
+        position: relative;
+        z-index: 1;
+        height: 100%;
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 64px;
+        padding: 64px 72px;
+      }
+
+      .left {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .mark,
+      .eyebrow,
+      .meta,
+      .type {
+        font-family: "Geist Mono", ui-monospace, monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+
+      .mark {
+        font-size: 19px;
+        font-weight: 500;
+      }
+
+      .eyebrow,
+      .meta,
+      .type {
+        font-size: 17px;
+        font-weight: 400;
+        color: #525252;
+      }
+
+      h1 {
+        max-width: 13ch;
+        margin-top: 26px;
+        font-size: 82px;
+        font-weight: 600;
+        line-height: 1.03;
+        letter-spacing: -0.035em;
+      }
+
+      .rule {
+        width: 56px;
+        height: 2px;
+        background: #171717;
+        margin-bottom: 24px;
+      }
+
+      /* the four archetypes, so the card says what the quiz actually returns */
+      .right {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding-bottom: 4px;
+      }
+
+      .right .label {
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 15px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #525252;
+        padding-bottom: 18px;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      .type-row {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        padding: 17px 0;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      .type-row .n {
+        font-family: "Geist Mono", ui-monospace, monospace;
+        font-size: 14px;
+        color: #a3a3a3;
+      }
+
+      .type-row .name {
+        font-size: 25px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        color: #171717;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mesh"></div>
+    <div class="frame">
+      <div class="left">
+        <div class="mark">WDAY<span style="color: #525252">.</span></div>
+
+        <div>
+          <div class="rule"></div>
+          <div class="eyebrow">which dad are you</div>
+          <h1>the Dad you want to be is still in there.</h1>
+        </div>
+
+        <div class="meta">3 minutes &middot; 11 questions &middot; free</div>
+      </div>
+
+      <div class="right">
+        <div class="label">four types</div>
+        <div class="type-row"><span class="n">01</span><span class="name">the Ghost</span></div>
+        <div class="type-row"><span class="n">02</span><span class="name">the Engine</span></div>
+        <div class="type-row"><span class="n">03</span><span class="name">the Bouncer</span></div>
+        <div class="type-row"><span class="n">04</span><span class="name">the Sleeper</span></div>
+      </div>
+    </div>
+  </body>
+</html>

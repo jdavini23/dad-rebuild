@@ -12,6 +12,7 @@ import {
   type DepletionType,
   type SeverityBand,
 } from "@/lib/quiz-data";
+import { absoluteUrl } from "@/lib/site";
 
 export const Route = createFileRoute("/quiz")({
   head: () => ({
@@ -24,7 +25,7 @@ export const Route = createFileRoute("/quiz")({
       { name: "robots", content: "noindex" },
       { name: "theme-color", content: "#fafafa" },
     ],
-    links: [{ rel: "canonical", href: "/quiz" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/quiz") }],
   }),
   component: QuizRoute,
 });
@@ -41,18 +42,15 @@ function QuizRoute() {
   const [resultType, setResultType] = useState<DepletionType | null>(null);
   const [band, setBand] = useState<SeverityBand | null>(null);
 
-  const selectAnswer = useCallback(
-    (qi: number, optionIndex: number) => {
-      setAnswers((prev) => {
-        const next = [...prev];
-        next[qi] = optionIndex;
-        return next;
-      });
-      if (qi < QUESTIONS.length - 1) setStep(qi + 1);
-      else setStep("email");
-    },
-    [],
-  );
+  const selectAnswer = useCallback((qi: number, optionIndex: number) => {
+    setAnswers((prev) => {
+      const next = [...prev];
+      next[qi] = optionIndex;
+      return next;
+    });
+    if (qi < QUESTIONS.length - 1) setStep(qi + 1);
+    else setStep("email");
+  }, []);
 
   const goBack = useCallback(() => {
     setStep((s) => {
@@ -183,7 +181,9 @@ function QuizHeader({
         >
           WDAY<span className="text-accent">.</span>
         </Link>
-        <span className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">{label}</span>
+        <span className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
+          {label}
+        </span>
       </div>
       <div className="h-px w-full bg-border">
         <div

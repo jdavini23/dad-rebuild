@@ -11,6 +11,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { OG_IMAGE, OG_IMAGE_ALT } from "../lib/site";
 
 function NotFoundComponent() {
   return (
@@ -80,6 +81,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "Which Dad Are You" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      // Absolute URLs only — scrapers don't resolve relative paths. Declared at
+      // the root so every route (including 404s) unfurls with a card.
+      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: OG_IMAGE_ALT },
+      { name: "twitter:image", content: OG_IMAGE },
+      { name: "twitter:image:alt", content: OG_IMAGE_ALT },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -89,7 +98,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href:
           "data:image/svg+xml;utf8," +
           encodeURIComponent(
-            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="%23fafafa"/><text x="50%" y="55%" text-anchor="middle" dominant-baseline="middle" font-family="Geist,sans-serif" font-weight="600" font-size="20" fill="%23171717">D</text></svg>'.replaceAll("%23", "#"),
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="%23fafafa"/><text x="50%" y="55%" text-anchor="middle" dominant-baseline="middle" font-family="Geist,sans-serif" font-weight="600" font-size="20" fill="%23171717">D</text></svg>'.replaceAll(
+              "%23",
+              "#",
+            ),
           ),
       },
     ],

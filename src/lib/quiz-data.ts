@@ -22,7 +22,11 @@ export const QUESTIONS: QuizQuestion[] = [
   {
     prompt: "the drive or walk home from work. what's actually running in your head?",
     options: [
-      { label: "still working the problems. you never really clock out.", type: "engine", points: 3 },
+      {
+        label: "still working the problems. you never really clock out.",
+        type: "engine",
+        points: 3,
+      },
       { label: "nothing. blank. just get there and get through it.", type: "ghost", points: 3 },
       {
         label: "already bracing for the noise and the asks before you're even inside.",
@@ -52,7 +56,11 @@ export const QUESTIONS: QuizQuestion[] = [
     options: [
       { label: "heat shoots up. you're one breath from losing it.", type: "bouncer", points: 3 },
       { label: "you go cold and handle it like a machine.", type: "ghost", points: 2 },
-      { label: "mostly you're annoyed it's eating time you don't have.", type: "engine", points: 2 },
+      {
+        label: "mostly you're annoyed it's eating time you don't have.",
+        type: "engine",
+        points: 2,
+      },
       { label: "you're too wiped to react. you just want it to stop.", type: "sleeper", points: 2 },
       { label: "you stay steady and work the problem.", type: "managing", points: 0 },
     ],
@@ -61,7 +69,11 @@ export const QUESTIONS: QuizQuestion[] = [
     prompt: "kids are finally down, it's 9pm. what do you actually do?",
     options: [
       { label: "scroll the couch and feel basically nothing.", type: "ghost", points: 3 },
-      { label: "back to work, or the side project. there's always more.", type: "engine", points: 3 },
+      {
+        label: "back to work, or the side project. there's always more.",
+        type: "engine",
+        points: 3,
+      },
       { label: "decompress hard. you white-knuckled it all day.", type: "bouncer", points: 2 },
       { label: "fight to stay awake, or you're already gone.", type: "sleeper", points: 3 },
       { label: "something that's actually yours, and you enjoy it.", type: "managing", points: 0 },
@@ -94,17 +106,21 @@ export const QUESTIONS: QuizQuestion[] = [
   {
     prompt: "your partner asks how you're really doing. the answer you don't say out loud?",
     options: [
-      { label: "\"i don't know anymore.\"", type: "ghost", points: 3 },
-      { label: "\"i can't stop, or it all falls apart.\"", type: "engine", points: 3 },
-      { label: "\"don't poke me right now.\"", type: "bouncer", points: 3 },
+      { label: '"i don\'t know anymore."', type: "ghost", points: 3 },
+      { label: '"i can\'t stop, or it all falls apart."', type: "engine", points: 3 },
+      { label: '"don\'t poke me right now."', type: "bouncer", points: 3 },
       { label: "\"i'm so tired i can't think.\"", type: "sleeper", points: 3 },
-      { label: "\"i'm good, actually.\" and you mean it.", type: "managing", points: 0 },
+      { label: '"i\'m good, actually." and you mean it.', type: "managing", points: 0 },
     ],
   },
   {
     prompt: "the thing you feel worst about as a Dad, the one that finds you at night.",
     options: [
-      { label: "that you're physically there, but they're not getting you.", type: "ghost", points: 3 },
+      {
+        label: "that you're physically there, but they're not getting you.",
+        type: "ghost",
+        points: 3,
+      },
       { label: "that you're always working instead of with them.", type: "engine", points: 3 },
       { label: "that you lose it with the people you'd die for.", type: "bouncer", points: 3 },
       { label: "that you're too drained to be who they need.", type: "sleeper", points: 3 },
@@ -114,7 +130,11 @@ export const QUESTIONS: QuizQuestion[] = [
     prompt: "the last time you did something purely because you wanted to?",
     options: [
       { label: "you can't think of what that would even be.", type: "ghost", points: 3 },
-      { label: "can't justify it. feels selfish with everything undone.", type: "engine", points: 3 },
+      {
+        label: "can't justify it. feels selfish with everything undone.",
+        type: "engine",
+        points: 3,
+      },
       { label: "you tried, but you were too wound up to enjoy it.", type: "bouncer", points: 2 },
       { label: "you'd pick sleep over it every time.", type: "sleeper", points: 2 },
       { label: "recently. you protect that time.", type: "managing", points: 0 },
@@ -130,8 +150,16 @@ export const QUESTIONS: QuizQuestion[] = [
         type: "engine",
         points: 3,
       },
-      { label: "dread. you'll have worn down the people at home by then.", type: "bouncer", points: 3 },
-      { label: "you can't even picture it. too tired to think that far out.", type: "sleeper", points: 2 },
+      {
+        label: "dread. you'll have worn down the people at home by then.",
+        type: "bouncer",
+        points: 3,
+      },
+      {
+        label: "you can't even picture it. too tired to think that far out.",
+        type: "sleeper",
+        points: 2,
+      },
       { label: "steady. you're on a path you believe in.", type: "managing", points: 0 },
     ],
   },
@@ -143,7 +171,11 @@ export const QUESTIONS: QuizQuestion[] = [
         type: "ghost",
         points: 2,
       },
-      { label: "you fill it with something productive without thinking.", type: "engine", points: 3 },
+      {
+        label: "you fill it with something productive without thinking.",
+        type: "engine",
+        points: 3,
+      },
       { label: "you can't settle. restless, on edge.", type: "bouncer", points: 2 },
       { label: "you sleep, or wish you could.", type: "sleeper", points: 3 },
       { label: "you do something that fills you back up.", type: "managing", points: 0 },
@@ -199,7 +231,7 @@ export const RESULTS: Record<DepletionType, ResultContent> = {
     protocol: [
       "a 90-second reset before you walk in the door. car still in park. three slow breaths. decide who you want to be when you open it. you're not home until you've done it.",
       "one physical release a day. walk, lift, push-ups, anything that burns off the braced energy your body is holding. the tension has to go somewhere.",
-      "when you feel the heat rise, name it before you act: \"i'm spiking.\" one second of naming it buys you the gap you need.",
+      'when you feel the heat rise, name it before you act: "i\'m spiking." one second of naming it buys you the gap you need.',
     ],
     shareLine: "i'm a bouncer. what'd you get?",
   },
