@@ -1,5 +1,15 @@
-// TODO: replace with your ConvertKit/Kit form submit endpoint
-export const CONVERTKIT_WEBHOOK_URL = "https://app.convertkit.com/forms/REPLACE_ME/subscriptions";
+/** The free offer on Joe's Followrs store that collects the email and delivers /plan. */
+const PLAN_SIGNUP_URL = "https://www.followrs.store/thejoedavini/your-14-day-dad-rebuild-plan";
+
+/** Signup link for the full plan, tagged with the type so Followrs can show where signups came from. */
+export function planSignupUrl(type: DepletionType): string {
+  const params = new URLSearchParams({
+    utm_source: "quiz",
+    utm_medium: "website",
+    utm_content: type,
+  });
+  return `${PLAN_SIGNUP_URL}?${params}`;
+}
 
 export type DepletionType = "ghost" | "engine" | "bouncer" | "sleeper";
 
@@ -254,8 +264,7 @@ export const RESULTS: Record<DepletionType, ResultContent> = {
 /**
  * The 14-day rebuild PDF for a type. These are static files in `public/`, built
  * by `design/build-protocols.ts` — the content lives in `design/protocol-content.ts`
- * and in `RESULTS` above, so rename with care: the filename is what goes out in
- * the ConvertKit incentive email too, and old links keep getting clicked.
+ * and in `RESULTS` above. Dads reach them from `/plan`, the page Followrs delivers.
  */
 export function protocolPdfPath(type: DepletionType): string {
   return `/protocols/wday-${type}-14-day-rebuild.pdf`;

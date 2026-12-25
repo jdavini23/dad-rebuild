@@ -33,12 +33,13 @@ Prettier violations, so run `bun run lint -- --fix` before committing.
 ## Application
 
 "Which Dad Are You" (WDAY) — an 11-question quiz that scores users into one of
-four depletion archetypes (ghost, engine, bouncer, sleeper) and emails them a
-14-day rebuild protocol via ConvertKit.
+four depletion archetypes (ghost, engine, bouncer, sleeper) and offers
+them a 14-day rebuild PDF by email through Followrs.
 
 **Key files:**
-- `src/lib/quiz-data.ts` — all quiz questions, result copy, scoring, and the ConvertKit webhook URL.
-- `src/routes/quiz.tsx` — full quiz flow: question screens → email capture → result screen. State machine driven by `step: number | "email" | "result"`.
+- `src/lib/quiz-data.ts` — all quiz questions, result copy, scoring, and the Followrs signup URL.
+- `src/routes/quiz.tsx` — full quiz flow: question screens → result screen. State machine driven by `step: number | "result"`.
+- `src/routes/plan.tsx` — the page Followrs delivers after signup: all four 14-day PDFs. Its URL is saved in the Followrs product, so don't rename it.
 - `src/routes/index.tsx` — landing page with CTA linking to `/quiz`.
 - `src/lib/site.ts` — `SITE_URL` / `absoluteUrl()` / `OG_IMAGE`. Every `og:*` and `canonical` tag must go through these; scrapers do not resolve relative paths. Override the origin with `VITE_SITE_URL` (see `.env.example`).
 
@@ -50,10 +51,11 @@ scores 0, so it never produces a type and only pulls severity down. Full spec in
 `quiz-questions.md` and `quiz-scoring.md`; keep those in sync when the quiz
 changes.
 
-> **Not live yet:** `CONVERTKIT_WEBHOOK_URL` is still `REPLACE_ME`. The POST in
-> `quiz.tsx` uses `mode: "no-cors"` with an empty catch, so a bad endpoint fails
-> silently and the lead is lost with no error surfaced. Replace the form ID
-> before sending any traffic.
+**Email signups:** the quiz collects no email itself. The result screen links to
+the free "Your 14-Day Dad Rebuild Plan" offer on Joe's Followrs store
+(`planSignupUrl()`), which takes the email and delivers `/plan`. Followrs has no
+documented way to accept signups from an outside form, so don't add an email
+field here without a real destination for it.
 
 **Design system:** Light-only, no dark mode — a near-white `#fafafa` canvas with
 near-black `#171717` ink. Font is Geist / Geist Mono (Google Fonts). `--accent`
@@ -64,8 +66,8 @@ All tokens are CSS custom properties in `src/styles.css`. The `.rise` / `.rise-N
 classes add staggered fade-in-up animations.
 
 **14-day rebuild PDFs:** `public/protocols/wday-<type>-14-day-rebuild.pdf` — one
-8-page PDF per depletion type, downloaded from the result screen and (once the
-webhook is live) linked from the ConvertKit incentive email. Rebuild with
+8-page PDF per depletion type, downloaded from `/plan`, which Followrs
+delivers after signup. Rebuild with
 `bun run design/build-protocols.ts`. Day-by-day copy is in
 `design/protocol-content.ts`; the three non-negotiables come from `RESULTS` in
 `quiz-data.ts` so the PDF and the result screen can't diverge. Fonts are

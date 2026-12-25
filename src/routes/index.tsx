@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "free 3-minute quiz that shows which kind of dad you are right now, then delivers a 14-day rebuild protocol to your inbox.",
+          "free 3-minute quiz that shows which kind of dad you are right now, with a 14-day plan to start rebuilding.",
       },
       { property: "og:title", content: "Which Dad Are You" },
       {
@@ -226,7 +226,7 @@ function Landing() {
         </p>
       </footer>
 
-      {/* STICKY MOBILE EMAIL CAPTURE */}
+      {/* STICKY MOBILE CTA */}
       <StickyMobileBar />
     </main>
   );
