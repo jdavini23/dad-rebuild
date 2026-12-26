@@ -24,7 +24,7 @@ There are two outputs: a **type** (which depletion archetype) and a **severity**
 | depleted | 14–22 | the core case. standard result and offer. |
 | running on empty | 23+ | crisis range. hardest-hitting result, strongest offer. |
 
-The result screen shows the band as a subtle "depletion level: …" line, and the band id is sent to the email webhook as `fields[severity]`.
+The result screen shows the band as a subtle "depletion level: …" line.
 
 ### Reference logic
 
@@ -132,7 +132,7 @@ All within a single point, so no type is materially advantaged. (The v2.1 spec l
 ## The 14-day rebuild PDF
 
 The three non-negotiables above are what the result screen shows. The **14 days**
-themselves live in the PDF each Dad downloads on that screen — one per type, at
+themselves live in the PDF each Dad gets after signing up on Followrs — one per type, at
 `public/protocols/wday-<type>-14-day-rebuild.pdf`.
 
 Every type shares one spine, with its own daily actions hung on it:
