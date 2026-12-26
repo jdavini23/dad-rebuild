@@ -8,7 +8,7 @@
  * The three non-negotiables themselves are NOT duplicated here. The builder
  * pulls them from `RESULTS[type].protocol` in `src/lib/quiz-data.ts`, which
  * stays the single source of truth. Each day below refers to them by number
- * (01 / 02 / 03) in that same order, so reordering `protocol` there means
+ * (habit 1 / 2 / 3) in that same order, so reordering `protocol` there means
  * renumbering the days here.
  *
  * Regenerate after editing:  bun run design/build-protocols.ts
@@ -67,7 +67,7 @@ export const DAY_FIFTEEN = {
   title: "day 15",
   body: [
     "nothing about day 15 is dramatic. you don't graduate, and there's no next tier to buy.",
-    "here's what actually happens to men who finish this: they try to hold all three forever, hold none of them by week five, and decide the whole thing didn't work. don't do that. day 14 asks you to pick one. pick it and let the other two go.",
+    "here's what usually trips people up: they try to hold all three forever, hold none of them a few weeks later, and decide the whole thing didn't work. don't do that. day 14 asks you to pick one. pick it and let the other two go.",
     "one habit you still have in six months beats three you had for two weeks. that's the entire strategy. the other two are still on page 3 when you want them back.",
   ],
 };
@@ -89,11 +89,11 @@ export const PROTOCOLS: Record<DepletionType, TypeProtocol> = {
       "pick the thing and pick the time. ten minutes, today, something that's yours. do it badly. done is the only bar there is.",
       "same ten minutes, same time. you're not looking for a feeling yet. you're proving the slot exists.",
       "ten minutes again. at the end, one sentence on what that was like. one. then close it.",
-      "add 02. your ten minutes, then name one thing you felt today. out loud or on paper. one word counts.",
+      "add habit 2. your ten minutes, then name one thing you felt today. out loud or on paper. one word counts.",
       'both. if naming it is hard, use the smallest true word you\'ve got. "tired" is a real answer. "nothing" is not — try again.',
       "both. notice whether you reached for your phone during the ten. no verdict on it. just notice.",
       "week one. seven days of ten minutes is seventy minutes that belonged to you. that's seventy more than the week before.",
-      "add 03. fifteen minutes with your kid, phone in another room. not an activity you run — whatever they're already doing.",
+      "add habit 3. fifteen minutes with your kid, phone in another room. not an activity you run — whatever they're already doing.",
       "all three. during the fifteen, count the times you want to check something. don't check it. the count is the rep.",
       "all three. your ten minutes can stretch to twenty today. only if you want it. wanting it is the actual milestone.",
       "all three. today the feeling goes to a person, not a page. your partner, a friend, anyone with a pulse.",
@@ -102,7 +102,7 @@ export const PROTOCOLS: Record<DepletionType, TypeProtocol> = {
       "all three. then pick the one you're keeping past today. one. the other two go back on the shelf.",
     ],
     keeper:
-      "for you it's almost always 01 — the ten minutes. it's the only one of the three that's about you existing rather than you performing, and it's the one that makes the other two possible later.",
+      "for you it's almost always habit 1 — the ten minutes. it's the only one of the three that's about you existing rather than you performing, and it's the one that makes the other two possible later.",
   },
 
   engine: {
@@ -112,11 +112,11 @@ export const PROTOCOLS: Record<DepletionType, TypeProtocol> = {
       "pick your hard stop and say the time out loud to another human. today. a time, not a range.",
       "hit the stop. then write down what you were sure would break — and whether it did. keep the paper.",
       "hit it again. notice the pull to sneak back in after the kids are down. name it. don't obey it.",
-      "add 02. after the stop, ten minutes of nothing productive. no podcast, no learning, no optimizing.",
+      "add habit 2. after the stop, ten minutes of nothing productive. no podcast, no learning, no optimizing.",
       "both. the ten minutes of nothing will feel like waste. it isn't waste, it's the rep. waste is the fourth hour of a task you're too fried to do well.",
       "both. today, don't fill the silence with tomorrow's plan. catch yourself planning and the ten starts over.",
       "week one. count the stops you hit out of seven. just the number. no story about the ones you missed.",
-      "add 03. one line at night: something you did that mattered that wasn't a task.",
+      "add habit 3. one line at night: something you did that mattered that wasn't a task.",
       "all three. today's line can't contain a producing verb. showed up. listened. stayed. sat there.",
       "all three. move the hard stop fifteen minutes earlier and watch what breaks. this is a test, and you like tests.",
       "all three. tell one person at work about the stop. that's the day it stops being a secret and becomes a boundary.",
@@ -125,7 +125,7 @@ export const PROTOCOLS: Record<DepletionType, TypeProtocol> = {
       "all three. then pick the one you're keeping past today. one. put it in the calendar as a real appointment with a real name.",
     ],
     keeper:
-      "for you it's 01 — the hard stop. 02 and 03 are both downstream of it; neither one survives a day with no edge on it. and 01 is the only one you can't quietly turn back into productivity.",
+      "for you it's habit 1 — the hard stop. habit 2 and habit 3 are both downstream of it; neither one survives a day with no edge on it. and habit 1 is the only one you can't quietly turn back into productivity.",
   },
 
   bouncer: {
@@ -135,11 +135,11 @@ export const PROTOCOLS: Record<DepletionType, TypeProtocol> = {
       "pick the spot for the reset — the driveway, the last corner, the parking space. today: three slow breaths there before you go in.",
       'reset again. before the third breath, finish the sentence: "walking in, i want to be ___."',
       "reset again. if you forgot and got inside first, walk back out and do it. the door is the rule, not the clock.",
-      "add 02. one physical release. walk, lift, push-ups, stairs. the point is the burn-off, not the workout.",
+      "add habit 2. one physical release. walk, lift, push-ups, stairs. the point is the burn-off, not the workout.",
       "both. do the release earlier than feels necessary. the tank has to be filled before 6pm. after 6pm you're just apologizing.",
       "both. find where you hold it — jaw, shoulders, hands, gut. that's your gauge. check it once at noon.",
       "week one. count the days you snapped. don't explain them, don't rank them. just the number, so day 13 has something to measure against.",
-      'add 03. when the heat rises, name it. "i\'m spiking." out loud lands harder than in your head.',
+      'add habit 3. when the heat rises, name it. "i\'m spiking." out loud lands harder than in your head.',
       "all three. today, if you spike, name it and then leave the room for sixty seconds. you don't owe anyone an exit line.",
       "all three. after any spike, repair inside the hour. short and plain: \"i lost it, that wasn't about you, i'm sorry.\" no speech.",
       "all three. move the release to the morning if it isn't there yet. see whether the evening runs different.",
@@ -148,21 +148,21 @@ export const PROTOCOLS: Record<DepletionType, TypeProtocol> = {
       "all three. then pick the one you're keeping past today. one. the other two come back when you need them.",
     ],
     keeper:
-      "for you it's 01 — the ninety-second reset. it's ninety seconds, it sits at the exact seam where your day turns into their evening, and it's the only one of the three that's cheap enough to survive a genuinely terrible week.",
+      "for you it's habit 1 — the ninety-second reset. it's ninety seconds, it sits at the exact seam where your day turns into their evening, and it's the only one of the three that's cheap enough to survive a genuinely terrible week.",
   },
 
   sleeper: {
     premise:
-      "everything else you'd like to fix — the patience, the focus, the body, the mood — is downstream of a system that isn't getting rest. so this doesn't start with discipline. it starts with a bedtime and a trade: the late-night hours you're stealing weren't nothing, they were the only time that felt like yours, and any plan that just deletes them will fail by day five. we move that time instead.",
+      "everything else you'd like to fix — the patience, the focus, the body, the mood — is downstream of a system that isn't getting rest. so this doesn't start with discipline. it starts with a bedtime. if you've been staying up late, that was probably the only time that felt like yours, so we move it instead of deleting it. if a kid is what keeps you up, some nights won't go your way. hold the bedtime on the nights you can, because that's the part you control.",
     days: [
       "pick the bedtime. a real one, tonight. write it somewhere you'll see it at 10pm, not somewhere you'll see it in the morning.",
       "hit the bedtime. phone charges across the room when you do. this will feel like losing something, because it is.",
       "hit it again. if sleep doesn't come, fine — be in bed at the time anyway. the time is the habit. the sleep follows it, not the other way round.",
-      "add 02. the twenty minutes before the bedtime are yours. decide now what fills them. not the phone.",
+      "add habit 2. the twenty minutes before the bedtime are yours. decide now what fills them. not the phone.",
       "both. this is the trade, so name it plainly: you're not giving up your time. you moved it in front of the bedtime instead of stealing it from the far side. defend the twenty exactly like you defend the bedtime.",
       "both. if you blew past the bedtime, write down what pulled you. that's a thing to plan around next week, not a thing to feel bad about tonight.",
       "week one. count the nights you hit it out of seven. just the number.",
-      "add 03. ten minutes of daylight and movement in the morning. outside, not through a window. before the phone.",
+      "add habit 3. ten minutes of daylight and movement in the morning. outside, not through a window. before the phone.",
       "all three. the morning ten does more for tonight's sleep than anything you do at 10pm. that isn't a metaphor, it's the clock that runs the system.",
       "all three. rate your patience at 6pm, one to ten. write the number down. you'll want it on day 14.",
       "all three. no caffeine after 2pm, one day only. notice what's different at bedtime.",
@@ -171,6 +171,6 @@ export const PROTOCOLS: Record<DepletionType, TypeProtocol> = {
       "all three. rate your patience at 6pm again and read day 10's number. then pick the one you're keeping past today.",
     ],
     keeper:
-      "for you it's 01 — the bedtime. it's always the bedtime. 02 is what makes it survivable and 03 is what makes it work faster, but the bedtime is the one load-bearing habit you have, and everything else in your life is sitting on top of it.",
+      "for you it's habit 1 — the bedtime. it's always the bedtime. habit 2 is what makes it survivable and habit 3 is what makes it work faster, but the bedtime is the one load-bearing habit you have, and everything else in your life is sitting on top of it.",
   },
 };
