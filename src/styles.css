@@ -2,13 +2,11 @@
 @source "../src";
 @import "tw-animate-css";
 
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap");
-
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 16px;
@@ -26,19 +24,18 @@
   --color-primary-foreground: var(--accent-foreground);
 }
 
-/* Geist system: a near-white canvas carrying near-black ink, with the only
-   color confined to the hero mesh gradient. "accent" maps to ink so every
-   CTA, marker, and highlight stays monochrome. */
+/* Same palette as dadsfirststep.com, taken from the logo: charcoal ink on cream,
+   with orange for buttons and hard offset shadows. Keep the two sites in step. */
 :root {
-  --background: #fafafa;
-  --foreground: #171717;
-  --muted: #f2f2f2;
-  --muted-foreground: #525252;
-  --accent: #171717;
+  --background: #fff7ed;
+  --foreground: #292524;
+  --muted: #ffedd5;
+  --muted-foreground: #57534e;
+  --accent: #ea580c;
   --accent-foreground: #ffffff;
-  --border: #ebebeb;
+  --border: #292524;
   --card: #ffffff;
-  --card-foreground: #171717;
+  --card-foreground: #292524;
 }
 
 @layer base {
@@ -64,6 +61,95 @@
   }
 }
 
+/* The retro "sticker" look from the main site: charcoal outline, hard shadow. */
+@layer components {
+  .brand-heading {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .brand-label {
+    font-weight: 700;
+    color: #c2410c;
+  }
+
+  .brand-card {
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    background-color: var(--card);
+    box-shadow: 6px 6px 0 0 #f97316;
+  }
+
+  .brand-option {
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    background-color: var(--card);
+    box-shadow: 4px 4px 0 0 #f97316;
+    transition:
+      transform 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .brand-btn,
+  .brand-btn-outline {
+    display: inline-flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 0.75rem 1.5rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    box-shadow: 4px 4px 0 0 #292524;
+    transition:
+      transform 150ms ease,
+      box-shadow 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .brand-btn {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  .brand-btn-outline {
+    background-color: var(--card);
+    color: var(--foreground);
+  }
+
+  .brand-option:focus-visible,
+  .brand-btn:focus-visible,
+  .brand-btn-outline:focus-visible {
+    outline: 4px solid #292524;
+    outline-offset: 4px;
+  }
+
+  @media (hover: hover) {
+    .brand-option:hover {
+      transform: translateY(-2px);
+      box-shadow: 6px 6px 0 0 #f97316;
+    }
+
+    .brand-btn:hover,
+    .brand-btn-outline:hover {
+      transform: translateY(-2px);
+      box-shadow: 6px 6px 0 0 #292524;
+    }
+
+    .brand-btn:hover {
+      background-color: #c2410c;
+    }
+
+    .brand-btn-outline:hover {
+      background-color: var(--background);
+    }
+  }
+}
+
 @keyframes rise-in {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
@@ -80,28 +166,18 @@
 .rise-4 { animation-delay: 460ms; }
 .rise-5 { animation-delay: 600ms; }
 
-/* Marketing CTAs are fully-rounded ink pills (Geist marketing button). */
-.cta {
-  border-radius: 9999px;
-}
-
 .cta-arrow {
   display: inline-block;
   transition: transform 200ms ease;
 }
-.cta:hover .cta-arrow,
-.cta:focus-visible .cta-arrow {
+a:hover > .cta-arrow,
+button:hover > .cta-arrow {
   transform: translateX(4px);
 }
 
-/* The hero's multi-stop mesh gradient — the page's only flourish.
-   Cyan, blue, violet, magenta, amber bloom softly behind the headline. */
-.hero-mesh {
-  background:
-    radial-gradient(38% 48% at 12% 28%, rgba(0, 124, 240, 0.20), transparent 70%),
-    radial-gradient(40% 50% at 40% 18%, rgba(0, 223, 216, 0.18), transparent 70%),
-    radial-gradient(44% 54% at 66% 32%, rgba(121, 40, 202, 0.18), transparent 70%),
-    radial-gradient(38% 48% at 86% 26%, rgba(255, 0, 128, 0.16), transparent 70%),
-    radial-gradient(46% 56% at 96% 58%, rgba(249, 203, 40, 0.16), transparent 70%);
-  filter: blur(24px);
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    opacity: 1;
+    animation: none;
+  }
 }
