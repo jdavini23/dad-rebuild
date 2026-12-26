@@ -1,4 +1,4 @@
-# The Depleted Dad Diagnostic — Scoring & Results (v2.1)
+# Which Dad Are You? — Scoring & Results (v3)
 
 Source: `src/lib/quiz-data.ts`
 
@@ -6,9 +6,13 @@ Source: `src/lib/quiz-data.ts`
 
 There are two outputs: a **type** (which depletion archetype) and a **severity** (how deep it runs).
 
+### Steady Dad
+
+A Dad who picks the `healthy` answer on **8 or more of the 11** questions gets the Steady Dad result and no type (`computeOutcome()`). The cutoff is `STEADY_MIN_HEALTHY`, a starting value to calibrate against real responses. Everyone else gets a type.
+
 ### Type
 
-1. **Tally points.** Every answer adds its point value to one of four depletion types: `ghost`, `engine`, `bouncer`, `sleeper`. The `managing` option scores 0 and is never a result type. (Points per option are in `quiz-questions.md`.)
+1. **Tally points.** Every answer adds its point value to one of four depletion types: `ghost`, `engine`, `bouncer`, `sleeper`. The `healthy` option scores 0 and is never a result type. (Points per option are in `quiz-questions.md`.)
 2. **Highest total wins.**
 3. **Tiebreak, in order:**
    1. **Most-selected type** — among the types tied on points, the one the Dad picked in the most questions.
@@ -16,12 +20,12 @@ There are two outputs: a **type** (which depletion archetype) and a **severity**
 
 ### Severity
 
-**Sum all type points across the 11 answers.** Fewer `managing` picks means a higher total. Bands (starting values, calibrate against real responses):
+**Sum all type points across the 11 answers.** Fewer `healthy` picks means a higher total. Bands (starting values, calibrate against real responses):
 
 | Band | Total | Use |
 | --- | --- | --- |
-| running low | 0–13 | real but early. lightest-touch result and offer. |
-| depleted | 14–22 | the core case. standard result and offer. |
+| a little low | 0–13 | real but early. lightest-touch result and offer. |
+| running low | 14–22 | the core case. standard result and offer. |
 | running on empty | 23+ | crisis range. hardest-hitting result, strongest offer. |
 
 The result screen shows the band as a subtle "depletion level: …" line.
@@ -43,8 +47,8 @@ function computeResult(scores, counts) {
 
 function severityBand(total) {
   if (total >= 23) return { id: "running-on-empty", label: "running on empty" };
-  if (total >= 14) return { id: "depleted", label: "depleted" };
-  return { id: "running-low", label: "running low" };
+  if (total >= 14) return { id: "running-low", label: "running low" };
+  return { id: "a-little-low", label: "a little low" };
 }
 ```
 
@@ -77,7 +81,7 @@ All within a single point, so no type is materially advantaged. (The v2.1 spec l
 2. name one thing you felt, out loud or written, once a day. not to fix it. just to prove the wiring still works.
 3. fifteen minutes undistracted with your kid, phone in another room. presence is a muscle. start small enough that you'll actually do it.
 
-**Share line:** i'm a ghost. what'd you get?
+**Share line:** i got the Ghost. which dad are you?
 
 ---
 
@@ -93,7 +97,7 @@ All within a single point, so no type is materially advantaged. (The v2.1 spec l
 2. ten minutes of doing nothing productive. no podcast, no learning, no optimizing. just sit. this will feel insane. do it anyway.
 3. write down one thing you did that mattered that wasn't a task. showed up. listened. were there. retrain what counts.
 
-**Share line:** i'm an engine. what'd you get?
+**Share line:** i got the Engine. which dad are you?
 
 ---
 
@@ -107,31 +111,41 @@ All within a single point, so no type is materially advantaged. (The v2.1 spec l
 **3 daily non-negotiables:**
 1. a 90-second reset before you walk in the door. car still in park. three slow breaths. decide who you want to be when you open it. you're not home until you've done it.
 2. one physical release a day. walk, lift, push-ups, anything that burns off the braced energy your body is holding. the tension has to go somewhere.
-3. when the heat rises, name it: "i'm spiking." that one second buys you a gap. but know what this is — the airbag, not the brakes. 01 and 02 are the brakes.
+3. when the heat rises, name it: "i'm spiking." that one second buys you a gap. but know what this is — the airbag, not the brakes. habits 1 and 2 are the brakes.
 
-**Share line:** i'm a bouncer. what'd you get?
+**Share line:** i got the Bouncer. which dad are you?
 
 ---
 
 ### the Sleeper — physical depletion
-**Headline:** you're running on empty and pretending you're not.
+**Headline:** you're worn out, and you've started calling it normal.
 
 **What's happening:** physical depletion. the most basic system is offline. you're not getting real rest, so everything else, your patience, your focus, your body, your mood, runs on fumes. you've normalized exhaustion until you think this is just what being a Dad feels like. it's not. you're depleted at the root.
 
-**The #1 mistake:** stealing from sleep to get "you time" at night, then wondering why tomorrow is worse. the late-night scroll isn't rest. it's a withdrawal you pay for at 7am.
+**The #1 mistake:** treating sleep as the thing that gives when life gets full. maybe that's late-night scrolling. maybe it's a kid who won't sleep. you can't control all of it, so protect the part you can.
 
 **3 daily non-negotiables:**
 1. a hard bedtime, same time every night. pick it, defend it like an appointment, and charge the phone across the room when you hit it. this is the whole game.
 2. the twenty minutes before that bedtime are yours. a book, a shower, the garage, nothing at all. you're not giving up your time. you're moving it in front of the bedtime instead of stealing it from the far side.
 3. ten minutes of daylight and movement in the morning. it sets the clock that runs the whole system. cheap, fast, works.
 
-**Share line:** i'm a sleeper. what'd you get?
+**Share line:** i got the Sleeper. which dad are you?
+
+---
+
+### the Steady Dad — no type, no plan
+
+**Headline:** you're doing alright. keep it that way.
+
+**What's happening:** you've got some rest, some patience and some time that's yours. that doesn't happen by accident, and it's easy to lose in a busy month.
+
+**What to do:** pick the one habit that keeps you steady and protect it this week. then send this to a dad who could use it.
 
 ---
 
 ## The 14-day rebuild PDF
 
-The three non-negotiables above are what the result screen shows. The **14 days**
+The result screen shows only habit 1, because the plan starts with one. The other two join on day 4 and day 8. The **14 days**
 themselves live in the PDF each Dad gets after signing up on Followrs — one per type, at
 `public/protocols/wday-<type>-14-day-rebuild.pdf`.
 
@@ -139,9 +153,9 @@ Every type shares one spine, with its own daily actions hung on it:
 
 | Days | Phase | What it does |
 | --- | --- | --- |
-| 1–3 | stabilize | non-negotiable 01 only. starting with all three is what kills it by day four. |
-| 4–7 | install | 02 goes in alongside it. |
-| 8–11 | extend | all three, and 01 gets more room. |
+| 1–3 | stabilize | habit 1 only. starting with all three is what kills it by day four. |
+| 4–7 | install | habit 2 goes in alongside it. |
+| 8–11 | extend | all three, and habit 1 gets more room. |
 | 12–14 | lock | run it clean, then cut down to the one habit that survives past day 14. |
 
 Two things in the PDF deliberately have no equivalent on the result screen: the

@@ -1,6 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import { useEffect, useState } from "react";
+
 import { RESULTS, protocolPdfPath, type DepletionType } from "@/lib/quiz-data";
+import { loadType } from "@/lib/quiz-session";
 import { absoluteUrl } from "@/lib/site";
 
 export const Route = createFileRoute("/plan")({
@@ -18,8 +21,13 @@ export const Route = createFileRoute("/plan")({
 
 const TYPES: DepletionType[] = ["ghost", "engine", "bouncer", "sleeper"];
 
-/** Where Followrs sends a Dad after he signs up. It can't pass his type along, so all four are here. */
+/** Where Followrs sends a Dad after he signs up. It can't pass his type along, so all
+ *  four are here. If he took the quiz in this browser, his own plan comes first. */
 function Plan() {
+  const [mine, setMine] = useState<DepletionType | null>(null);
+  useEffect(() => setMine(loadType()), []);
+  const types = mine ? [mine, ...TYPES.filter((t) => t !== mine)] : TYPES;
+
   return (
     <main className="min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-2xl px-5 pb-24 pt-10 sm:px-8 sm:pt-16">
@@ -32,20 +40,23 @@ function Plan() {
         />
         <p className="brand-label text-base">your 14-day plan</p>
         <h1 className="brand-heading mt-2 text-4xl leading-tight sm:text-5xl">
-          pick your type. start with day 1.
+          {mine ? `${RESULTS[mine].name}. start with day 1.` : "pick your type. start with day 1."}
         </h1>
         <p className="mt-6 text-base leading-relaxed text-muted-foreground sm:text-lg">
           each plan is an eight-page pdf. save it to your phone or print it.
         </p>
 
         <ul className="mt-10 space-y-4">
-          {TYPES.map((type) => (
+          {types.map((type) => (
             <li key={type}>
               <a
                 href={protocolPdfPath(type)}
-                className="brand-option flex items-center justify-between gap-4 p-5 sm:p-6"
+                className={`brand-option flex items-center justify-between gap-4 p-5 sm:p-6 ${
+                  type === mine ? "bg-[#ffedd5]" : ""
+                }`}
               >
                 <span>
+                  {type === mine && <span className="brand-label block text-sm">your type</span>}
                   <span className="brand-heading block text-2xl">{RESULTS[type].name}</span>
                   <span className="mt-1 block text-base text-muted-foreground">
                     {RESULTS[type].headline}

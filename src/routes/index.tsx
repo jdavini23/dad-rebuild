@@ -80,7 +80,8 @@ function Landing() {
         <div className="rise rise-4 mt-8 flex flex-col items-center gap-4">
           <PrimaryCTA className="w-full sm:w-auto">show me what's draining me</PrimaryCTA>
           <span className="text-base text-muted-foreground">
-            free. no app to download, no call to book.
+            free. see your result right away. we only ask for your email if you want the 14-day
+            plan.
           </span>
         </div>
       </section>
@@ -107,7 +108,7 @@ function Landing() {
               },
               {
                 lead: "a 14-day rebuild.",
-                body: 'three small daily things, built for your type. not "sleep more, drink water." the actual first steps back.',
+                body: 'three small daily habits, added one at a time and built for your type. not "sleep more, drink water." the actual first steps back.',
               },
             ].map((item, i) => (
               <li key={i} className="brand-card p-6">
@@ -131,7 +132,7 @@ function Landing() {
           <ul className="mt-10 space-y-5 text-lg sm:text-xl">
             {[
               "answer eleven honest questions. real moments from a real day, not a personality test.",
-              "get your type and your plan the second you finish.",
+              "see your type and your first step right away. add your email to get the 14-day plan.",
               "run the fourteen days. notice what changes.",
             ].map((t, i) => (
               <li key={i} className="flex gap-4 text-foreground">
@@ -145,8 +146,7 @@ function Landing() {
           </ul>
 
           <p className="mt-10 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            no journaling. no inner work. no overhauling your whole life. a clear read on what's
-            wrong, and a place to start.
+            no overhauling your whole life. a few minutes a day, starting with one habit.
           </p>
         </div>
       </section>
@@ -209,8 +209,7 @@ function Landing() {
         <div className="mx-auto max-w-5xl px-5 py-16 text-center sm:px-8 sm:py-24">
           <p className="brand-label text-lg">find out what's draining you</p>
           <h2 className="brand-heading mx-auto mt-3 max-w-3xl text-3xl leading-tight sm:text-5xl">
-            three minutes from now, you'll know your type and you'll have your first fourteen days.
-            that's the whole start.
+            three minutes from now, you'll know what's draining you and what to do first.
           </h2>
           <div className="mt-10 flex justify-center">
             <PrimaryCTA className="w-full sm:w-auto">show me my type</PrimaryCTA>

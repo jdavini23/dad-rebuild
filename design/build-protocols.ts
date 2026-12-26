@@ -150,8 +150,6 @@ const esc = (s: string) =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 function styles(): string {
   return /* css */ `
 ${fontCss()}
@@ -235,20 +233,6 @@ p.body + p.body { margin-top: 11pt; }
 
 .gap { height: 30pt; }
 
-.badge {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 25pt;
-  height: 25pt;
-  border: 1.5pt solid var(--ink);
-  border-radius: 50%;
-  background: var(--orange);
-  font-size: 11pt;
-  font-weight: 700;
-}
-
 /* The hard offset shadow is a solid box-shadow with no blur, so it prints as a
    plain vector shape. */
 .card {
@@ -274,6 +258,7 @@ p.body + p.body { margin-top: 11pt; }
 
 .nn { display: flex; align-items: flex-start; gap: 16pt; padding: 20pt 22pt; }
 .nn + .nn { margin-top: 18pt; }
+.nn .habit { flex: none; width: 46pt; line-height: 1.7; }
 .nn .t { font-size: 12pt; line-height: 1.55; }
 
 /* ---- phase overview -------------------------------------------------- */
@@ -298,7 +283,7 @@ p.body + p.body { margin-top: 11pt; }
 .day { display: flex; align-items: flex-start; gap: 12pt; padding: 9pt 0; border-top: 0.75pt solid var(--line); }
 .day:last-child { border-bottom: 0.75pt solid var(--line); }
 .box { flex: none; width: 15pt; height: 15pt; border: 1.5pt solid var(--ink); border-radius: 4pt; margin-top: 1pt; }
-.day .num { flex: none; width: 22pt; font-size: 12pt; font-weight: 700; color: var(--orange-text); line-height: 1.4; }
+.day .num { flex: none; width: 42pt; font-size: 12pt; font-weight: 700; color: var(--orange-text); line-height: 1.4; }
 .day .txt { font-size: 11pt; line-height: 1.5; }
 
 /* ---- callout --------------------------------------------------------- */
@@ -343,12 +328,12 @@ function coverPage(type: DepletionType): string {
     <p class="headline">${esc(r.headline)}</p>
     <div class="meta">
       <div>
-        <span class="small">diagnosis</span>
+        <span class="small">what's running low</span>
         <span class="v">${esc(DEPLETION[type])}</span>
       </div>
       <div>
         <span class="small">commitment</span>
-        <span class="v">14 days · 3 daily non-negotiables</span>
+        <span class="v">14 days · 3 daily habits, one at a time</span>
       </div>
     </div>
   </div>
@@ -387,16 +372,16 @@ function nonNegotiablesPage(type: DepletionType, page: number): string {
 <section class="page">
   ${runner(type)}
 
-  <h2>your 3 daily non-negotiables</h2>
+  <h2>your 3 daily habits</h2>
   <p class="body" style="margin-bottom: 22pt; max-width: 5.9in;">
     these three are the whole protocol. every one of the fourteen days is built out of
-    them &mdash; nothing else gets added, ever. they're referred to by number from here on.
+    them, plus a small extra on a few days. they're called habit 1, 2 and 3 from here on.
   </p>
   ${r.protocol
     .map(
       (line, i) => /* html */ `
   <div class="nn card">
-    <span class="badge">${pad(i + 1)}</span>
+    <span class="habit label">habit ${i + 1}</span>
     <div class="t">${esc(line)}</div>
   </div>`,
     )
@@ -452,8 +437,8 @@ function missPage(type: DepletionType, page: number): string {
     recording what happened, not promising what will.
   </p>
   <p class="body">
-    the days name your non-negotiables by number. 01, 02 and 03 are the three on
-    page 3, in that order. nothing new gets introduced that isn't on that page.
+    the days name your habits by number. habit 1, 2 and 3 are the three on page 3,
+    in that order. each one joins on the day the plan says, not before.
   </p>
 
   ${footer(type, page)}
@@ -474,7 +459,7 @@ function daysPage(type: DepletionType, phases: typeof PHASES, page: number): str
         rows.push(/* html */ `
     <div class="day">
       <span class="box"></span>
-      <span class="num">${pad(d)}</span>
+      <span class="num">day ${d}</span>
       <span class="txt">${esc(p.days[d - 1])}</span>
     </div>`);
       }
@@ -512,7 +497,7 @@ function closingPage(type: DepletionType, page: number): string {
   <div class="gap"></div>
 
   <h2>say it out loud</h2>
-  <p class="body">${esc(r.shareLine)}</p>
+  <p class="body">${esc(r.shareLine)} dad-rebuild.vercel.app</p>
 
   ${footer(type, page)}
 </section>`;
