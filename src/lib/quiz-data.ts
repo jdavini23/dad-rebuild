@@ -203,7 +203,7 @@ export const RESULTS: Record<DepletionType, ResultContent> = {
     protocol: [
       "one real thing a day. ten minutes on something that's yours. not the family's, not work's. a walk, a record, a page. small. yours.",
       "name one thing you felt, out loud or written, once a day. not to fix it. just to prove the wiring still works.",
-      "one undistracted hour with your kid, phone in another room. presence is a muscle. you rebuild it by using it.",
+      "fifteen minutes undistracted with your kid, phone in another room. presence is a muscle. start small enough that you'll actually do it.",
     ],
     shareLine: "i'm a ghost. what'd you get?",
   },
@@ -231,7 +231,7 @@ export const RESULTS: Record<DepletionType, ResultContent> = {
     protocol: [
       "a 90-second reset before you walk in the door. car still in park. three slow breaths. decide who you want to be when you open it. you're not home until you've done it.",
       "one physical release a day. walk, lift, push-ups, anything that burns off the braced energy your body is holding. the tension has to go somewhere.",
-      'when you feel the heat rise, name it before you act: "i\'m spiking." one second of naming it buys you the gap you need.',
+      'when the heat rises, name it: "i\'m spiking." that one second buys you a gap. but know what this is — the airbag, not the brakes. 01 and 02 are the brakes.',
     ],
     shareLine: "i'm a bouncer. what'd you get?",
   },
@@ -243,13 +243,23 @@ export const RESULTS: Record<DepletionType, ResultContent> = {
     mistake:
       "stealing from sleep to get \"you time\" at night, then wondering why tomorrow is worse. the late-night scroll isn't rest. it's a withdrawal you pay for at 7am.",
     protocol: [
-      "a hard bedtime, same time every night. pick it. defend it like an appointment. this is the whole game.",
-      "no screen in bed. charge the phone across the room. the scroll is what's robbing you.",
+      "a hard bedtime, same time every night. pick it, defend it like an appointment, and charge the phone across the room when you hit it. this is the whole game.",
+      "the twenty minutes before that bedtime are yours. a book, a shower, the garage, nothing at all. you're not giving up your time. you're moving it in front of the bedtime instead of stealing it from the far side.",
       "ten minutes of daylight and movement in the morning. it sets the clock that runs the whole system. cheap, fast, works.",
     ],
     shareLine: "i'm a sleeper. what'd you get?",
   },
 };
+
+/**
+ * The 14-day rebuild PDF for a type. These are static files in `public/`, built
+ * by `design/build-protocols.ts` — the content lives in `design/protocol-content.ts`
+ * and in `RESULTS` above, so rename with care: the filename is what goes out in
+ * the ConvertKit incentive email too, and old links keep getting clicked.
+ */
+export function protocolPdfPath(type: DepletionType): string {
+  return `/protocols/wday-${type}-14-day-rebuild.pdf`;
+}
 
 const TIEBREAK_PRIORITY: DepletionType[] = ["bouncer", "ghost", "sleeper", "engine"];
 
