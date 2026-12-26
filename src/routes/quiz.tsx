@@ -18,6 +18,13 @@ import { SITE_URL, absoluteUrl } from "@/lib/site";
 
 type Step = number | "result";
 
+declare module "@tanstack/react-router" {
+  interface HistoryState {
+    /** Set when answering moved the Dad here, so the history entry before this one is the previous question. */
+    fromAnswer?: boolean;
+  }
+}
+
 /** The step lives in the URL (?q=3, ?q=result) so the phone's back button moves between questions. */
 function parseStep(q: unknown): Step | undefined {
   if (q === "result") return "result";
@@ -99,14 +106,21 @@ function QuizRoute() {
       next[qi] = optionIndex;
       setAnswers(next);
       saveAnswers(next);
-      navigate({ search: { q: qi < QUESTIONS.length - 1 ? qi + 2 : "result" } });
+      navigate({
+        search: { q: qi < QUESTIONS.length - 1 ? qi + 2 : "result" },
+        state: { fromAnswer: true },
+      });
     },
     [answers, loaded, navigate],
   );
 
   const goBack = useCallback(() => {
-    if (router.history.canGoBack()) router.history.back();
-    else navigate({ search: { q: step === "result" ? QUESTIONS.length : Number(step) } });
+    if (router.history.location.state.fromAnswer) router.history.back();
+    else {
+      // He opened this step directly, so the entry before it could be another page.
+      const previous = step === "result" ? QUESTIONS.length : step;
+      navigate({ search: { q: previous }, replace: true });
+    }
   }, [navigate, router, step]);
 
   // keyboard number keys for question screens (one per option)
