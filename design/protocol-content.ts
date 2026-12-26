@@ -68,7 +68,7 @@ export const DAY_FIFTEEN = {
   body: [
     "nothing about day 15 is dramatic. you don't graduate, and there's no next tier to buy.",
     "here's what actually happens to men who finish this: they try to hold all three forever, hold none of them by week five, and decide the whole thing didn't work. don't do that. day 14 asks you to pick one. pick it and let the other two go.",
-    "one habit you still have in six months beats three you had for two weeks. that's the entire strategy. the other two are still on this page when you want them back.",
+    "one habit you still have in six months beats three you had for two weeks. that's the entire strategy. the other two are still on page 3 when you want them back.",
   ],
 };
 

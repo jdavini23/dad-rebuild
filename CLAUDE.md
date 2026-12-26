@@ -66,8 +66,7 @@ restyling by hand. For small orange text use `#c2410c` (`.brand-label`), since
 the button orange is too light to read on cream. Tokens and classes are in
 `src/styles.css`; fonts load from `<link>` tags in `__root.tsx`. The `.rise` /
 `.rise-N` classes add staggered fade-in-up animations. The logos in
-`public/brand/` are copies from the main site's repo. The 14-day PDFs still use
-the older Geist look.
+`public/brand/` are copies from the main site's repo.
 
 **14-day rebuild PDFs:** `public/protocols/wday-<type>-14-day-rebuild.pdf` — one
 8-page PDF per depletion type, downloaded from `/plan`, which Followrs
@@ -75,11 +74,11 @@ delivers after signup. Rebuild with
 `bun run design/build-protocols.ts`. Day-by-day copy is in
 `design/protocol-content.ts`; the three non-negotiables come from `RESULTS` in
 `quiz-data.ts` so the PDF and the result screen can't diverge. Fonts are
-inlined from `design/fonts/geist-embed.css` (delete it to re-pull from Google
+inlined from `design/fonts/brand-embed.css` (delete it to re-pull from Google
 Fonts) — headless Chromium doesn't inherit a proxy, so the render is
 deliberately hermetic. Those faces must stay **static per-weight `.ttf`
-instances**, which is why the fetch sends a pre-woff2 user agent: Geist on
-Google Fonts is a variable font, Skia can't embed a variable instance, and it
+instances**, which is why the fetch sends a pre-woff2 user agent: both fonts on
+Google Fonts are variable, Skia can't embed a variable instance, and it
 falls back to Type 3 glyph procedures that Chrome renders fine and Apple
 Preview renders as blank pages. The build hard-fails on a page that overflows
 11in, on any `/Type3` in the output, and on a missing `/FontFile2`.

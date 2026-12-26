@@ -152,5 +152,5 @@ single habit rather than try to hold all three forever.
 **Rebuilding:** `bun run design/build-protocols.ts`. Day-by-day copy lives in
 `design/protocol-content.ts`; the three non-negotiables are read straight out of
 `RESULTS` in `src/lib/quiz-data.ts`, so the PDF can't drift from the web result.
-The build fails loudly if a page overflows its 11in or if Geist didn't embed —
+The build fails loudly if a page overflows its 11in or if the brand fonts didn't embed —
 both are failures that look fine in a terminal and wrong in an inbox.
