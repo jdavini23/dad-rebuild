@@ -57,13 +57,17 @@ the free "Your 14-Day Dad Rebuild Plan" offer on Joe's Followrs store
 documented way to accept signups from an outside form, so don't add an email
 field here without a real destination for it.
 
-**Design system:** Light-only, no dark mode — a near-white `#fafafa` canvas with
-near-black `#171717` ink. Font is Geist / Geist Mono (Google Fonts). `--accent`
-maps to the same ink as `--foreground`, so CTAs and markers stay monochrome; the
-only color on the site is the `.hero-mesh` gradient behind the landing headline.
-Radii are `6 / 12 / 16px`, except `.cta` buttons which are fully-rounded pills.
-All tokens are CSS custom properties in `src/styles.css`. The `.rise` / `.rise-N`
-classes add staggered fade-in-up animations.
+**Design system:** Matches dadsfirststep.com (repo `dads-first-landing`), so
+change the two together. Light-only: cream `#fff7ed` canvas, charcoal `#292524`
+ink and borders, orange `#ea580c` buttons, `#f97316` hard offset shadows.
+Headings are Fraunces 900 (`.brand-heading`), everything else is Outfit. Use
+`.brand-card`, `.brand-option`, `.brand-btn` and `.brand-btn-outline` rather than
+restyling by hand. For small orange text use `#c2410c` (`.brand-label`), since
+the button orange is too light to read on cream. Tokens and classes are in
+`src/styles.css`; fonts load from `<link>` tags in `__root.tsx`. The `.rise` /
+`.rise-N` classes add staggered fade-in-up animations. The logos in
+`public/brand/` are copies from the main site's repo. The 14-day PDFs still use
+the older Geist look.
 
 **14-day rebuild PDFs:** `public/protocols/wday-<type>-14-day-rebuild.pdf` — one
 8-page PDF per depletion type, downloaded from `/plan`, which Followrs

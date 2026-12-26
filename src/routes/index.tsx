@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 
 import { absoluteUrl } from "@/lib/site";
 
@@ -19,15 +20,15 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: absoluteUrl("/") },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "theme-color", content: "#fafafa" },
+      { name: "theme-color", content: "#fff7ed" },
     ],
     links: [{ rel: "canonical", href: absoluteUrl("/") }],
   }),
   component: Landing,
 });
 
-const Eyebrow = ({ children }: { children: React.ReactNode }) => (
-  <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">{children}</p>
+const SectionTitle = ({ children }: { children: React.ReactNode }) => (
+  <h2 className="brand-heading text-3xl sm:text-5xl">{children}</h2>
 );
 
 const PrimaryCTA = ({
@@ -39,11 +40,7 @@ const PrimaryCTA = ({
   href?: string;
   className?: string;
 }) => (
-  <a
-    href={href}
-    className={`cta group inline-flex items-center justify-center gap-2 bg-accent px-6 text-base font-medium text-accent-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background ${className}`}
-    style={{ minHeight: 48 }}
-  >
+  <a href={href} className={`brand-btn ${className}`}>
     <span>{children}</span>
     <span aria-hidden="true" className="cta-arrow text-lg">
       →
@@ -55,48 +52,50 @@ function Landing() {
   return (
     <main className="relative min-h-screen bg-background text-foreground">
       {/* HERO */}
-      <section className="relative overflow-hidden border-b border-border">
-        <div
-          aria-hidden="true"
-          className="hero-mesh pointer-events-none absolute inset-x-0 top-0 h-[70%] opacity-90"
-        />
-        <div className="relative z-10 mx-auto max-w-5xl px-5 pb-24 pt-16 sm:px-8 sm:pb-32 sm:pt-24">
-          <div className="rise rise-1">
-            <Eyebrow>which dad are you</Eyebrow>
-          </div>
+      <section
+        id="hero"
+        className="mx-auto max-w-4xl px-5 pb-16 pt-8 text-center sm:px-8 sm:pb-24 sm:pt-14"
+      >
+        <a href="https://www.dadsfirststep.com" className="inline-block">
+          <img
+            src="/brand/logo-light.svg"
+            alt="Dad's First Step"
+            width={798}
+            height={498}
+            className="h-20 w-auto sm:h-28"
+          />
+        </a>
 
-          <h1
-            className="rise rise-2 mt-8 max-w-4xl text-[2.5rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl md:text-7xl"
-            style={{ textWrap: "balance" } as React.CSSProperties}
-          >
-            the Dad you want to be is still in there.
-          </h1>
+        <p className="brand-label rise rise-1 mt-6 text-lg">which dad are you?</p>
 
-          <p className="rise rise-3 mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            find out which kind of depleted you are, and get a 14-day plan to start rebuilding.
-            three minutes, eleven questions.
-          </p>
+        <h1 className="brand-heading rise rise-2 mt-2 text-4xl leading-[1.05] sm:text-6xl">
+          the <span className="text-accent">Dad</span> you want to be is still in there.
+        </h1>
 
-          <div className="rise rise-4 mt-10 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
-            <PrimaryCTA className="w-full sm:w-auto">show me what's draining me</PrimaryCTA>
-            <span className="text-sm text-muted-foreground sm:ml-4">
-              free. no app to download, no call to book.
-            </span>
-          </div>
+        <p className="rise rise-3 mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+          find out which kind of depleted you are, and get a 14-day plan to start rebuilding. three
+          minutes, eleven questions.
+        </p>
+
+        <div className="rise rise-4 mt-8 flex flex-col items-center gap-4">
+          <PrimaryCTA className="w-full sm:w-auto">show me what's draining me</PrimaryCTA>
+          <span className="text-base text-muted-foreground">
+            free. no app to download, no call to book.
+          </span>
         </div>
       </section>
 
       {/* WHAT YOU WALK AWAY WITH */}
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-5xl px-5 py-20 sm:px-8 sm:py-28">
-          <Eyebrow>what you walk away with</Eyebrow>
+      <section className="bg-card">
+        <div className="mx-auto max-w-5xl px-5 py-14 sm:px-8 sm:py-20">
+          <SectionTitle>what you walk away with</SectionTitle>
 
           <p className="mt-6 max-w-2xl text-xl leading-snug text-foreground sm:text-2xl">
             in three minutes, you'll know what's actually draining you. that's more than most dads
             ever stop to find out.
           </p>
 
-          <ul className="mt-10 grid gap-4 sm:grid-cols-3">
+          <ul className="mt-10 grid gap-6 sm:grid-cols-3">
             {[
               {
                 lead: "your depletion type.",
@@ -111,10 +110,12 @@ function Landing() {
                 body: 'three small daily things, built for your type. not "sleep more, drink water." the actual first steps back.',
               },
             ].map((item, i) => (
-              <li key={i} className="rounded-md border border-border bg-card p-6 sm:p-7">
-                <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
+              <li key={i} className="brand-card p-6">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-border bg-[#f97316] font-bold">
+                  {i + 1}
+                </span>
                 <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-                  <span className="font-medium text-foreground">{item.lead}</span> {item.body}
+                  <span className="font-bold text-foreground">{item.lead}</span> {item.body}
                 </p>
               </li>
             ))}
@@ -123,9 +124,9 @@ function Landing() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-5xl px-5 py-20 sm:px-8 sm:py-28">
-          <Eyebrow>how it works</Eyebrow>
+      <section>
+        <div className="mx-auto max-w-5xl px-5 py-14 sm:px-8 sm:py-20">
+          <SectionTitle>how it works</SectionTitle>
 
           <ul className="mt-10 space-y-5 text-lg sm:text-xl">
             {[
@@ -136,7 +137,7 @@ function Landing() {
               <li key={i} className="flex gap-4 text-foreground">
                 <span
                   aria-hidden="true"
-                  className="mt-[11px] block h-px w-6 flex-shrink-0 bg-foreground"
+                  className="mt-2.5 block h-3 w-3 flex-shrink-0 rounded-full bg-[#f97316]"
                 />
                 <span>{t}</span>
               </li>
@@ -151,9 +152,9 @@ function Landing() {
       </section>
 
       {/* WHO THIS IS FOR */}
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-5xl px-5 py-20 sm:px-8 sm:py-28">
-          <Eyebrow>who this is for</Eyebrow>
+      <section className="bg-card">
+        <div className="mx-auto max-w-5xl px-5 py-14 sm:px-8 sm:py-20">
+          <SectionTitle>who this is for</SectionTitle>
 
           <ul className="mt-10 space-y-5 text-lg sm:text-xl">
             {[
@@ -164,14 +165,14 @@ function Landing() {
               <li key={i} className="flex gap-4 text-foreground">
                 <span
                   aria-hidden="true"
-                  className="mt-[11px] block h-px w-6 flex-shrink-0 bg-foreground"
+                  className="mt-2.5 block h-3 w-3 flex-shrink-0 rounded-full bg-[#f97316]"
                 />
                 <span>{t}</span>
               </li>
             ))}
           </ul>
 
-          <hr className="my-10 border-t border-border" />
+          <hr className="my-10 border-t-2 border-border/15" />
 
           <p className="text-base text-muted-foreground sm:text-lg">
             <span className="font-medium text-foreground">not for:</span> dads looking for
@@ -181,13 +182,13 @@ function Landing() {
       </section>
 
       {/* WHY THIS EXISTS */}
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-5xl px-5 py-20 sm:px-8 sm:py-28">
-          <Eyebrow>why this exists</Eyebrow>
+      <section className="bg-foreground text-background">
+        <div className="mx-auto max-w-5xl px-5 py-14 sm:px-8 sm:py-20">
+          <SectionTitle>why this exists</SectionTitle>
 
-          <div className="mt-10 max-w-3xl space-y-5 text-xl leading-snug text-foreground sm:text-2xl">
+          <div className="mt-10 max-w-3xl space-y-5 text-xl leading-snug sm:text-2xl">
             <p>i built this because i needed it.</p>
-            <p className="border-l-2 border-foreground pl-5 font-medium text-foreground">
+            <p className="border-l-4 border-[#f97316] pl-5 font-bold">
               most dad advice is written for moms, or by people who've never been this specific kind
               of tired.
             </p>
@@ -204,10 +205,10 @@ function Landing() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-5xl px-5 py-24 text-center sm:px-8 sm:py-32">
-          <Eyebrow>find out what's draining you</Eyebrow>
-          <h2 className="mx-auto mt-6 max-w-3xl text-3xl font-semibold leading-tight tracking-[-0.025em] sm:text-5xl">
+      <section>
+        <div className="mx-auto max-w-5xl px-5 py-16 text-center sm:px-8 sm:py-24">
+          <p className="brand-label text-lg">find out what's draining you</p>
+          <h2 className="brand-heading mx-auto mt-3 max-w-3xl text-3xl leading-tight sm:text-5xl">
             three minutes from now, you'll know your type and you'll have your first fourteen days.
             that's the whole start.
           </h2>
@@ -220,10 +221,23 @@ function Landing() {
         </div>
       </section>
       {/* FOOTER */}
-      <footer className="pb-28 pt-12 sm:pb-12">
-        <p className="text-center font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
-          made by joe. a Dad figuring it out, same as you.
-        </p>
+      <footer className="bg-foreground px-5 pb-32 pt-12 text-center text-background sm:pb-14">
+        <a href="https://www.dadsfirststep.com" className="inline-block">
+          <img
+            src="/brand/logo-dark.svg"
+            alt="Dad's First Step"
+            width={913}
+            height={523}
+            className="h-20 w-auto"
+          />
+        </a>
+        <p className="mt-5 text-base">made by joe. a Dad figuring it out, same as you.</p>
+        <a
+          href="https://www.dadsfirststep.com"
+          className="mt-3 inline-block py-2 font-bold text-[#fb923c] underline underline-offset-4"
+        >
+          more help for dads at dadsfirststep.com
+        </a>
       </footer>
 
       {/* STICKY MOBILE CTA */}
@@ -232,15 +246,24 @@ function Landing() {
   );
 }
 
+/** Phone-only button that appears once the hero, which has the same button, is scrolled away. */
 function StickyMobileBar() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const hero = document.getElementById("hero");
+    if (!hero) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(!entry.isIntersecting));
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
+
+  if (!visible) return null;
+
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 p-3 backdrop-blur supports-[backdrop-filter]:bg-background/80 md:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-border bg-background px-4 pb-4 pt-3 md:hidden">
       <div className="mx-auto max-w-5xl">
-        <a
-          href="/quiz"
-          className="cta group flex w-full items-center justify-center gap-2 bg-accent px-6 py-3.5 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
-          style={{ minHeight: 48 }}
-        >
+        <a href="/quiz" className="brand-btn w-full">
           <span>show me what's draining me</span>
           <span aria-hidden="true" className="cta-arrow">
             →

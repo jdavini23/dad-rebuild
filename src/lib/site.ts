@@ -5,7 +5,9 @@
 // Override per-environment with VITE_SITE_URL (e.g. a preview deployment). Vite
 // inlines VITE_* at build time on both client and server, so the value is
 // identical across SSR and hydration — no head mismatch.
-const FALLBACK_SITE_URL = "https://whichdadareyou.com";
+//
+// whichdadareyou.com is not connected to this site, so don't point at it until it is.
+const FALLBACK_SITE_URL = "https://dad-rebuild.vercel.app";
 
 export const SITE_URL = (import.meta.env.VITE_SITE_URL || FALLBACK_SITE_URL).replace(/\/+$/, "");
 
