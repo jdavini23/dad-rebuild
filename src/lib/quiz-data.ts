@@ -13,14 +13,19 @@ export function planSignupUrl(type: DepletionType): string {
 
 export type DepletionType = "ghost" | "engine" | "bouncer" | "sleeper";
 
-// "healthy" options score 0. They pull the severity total down, and enough of
-// them gives the Steady Dad result instead of a depletion type.
-export type OptionType = DepletionType | "healthy";
+// "healthy" options score 0, and enough of them gives the Steady Dad result
+// instead of a depletion type. "context" options are not scored at all.
+export type OptionType = DepletionType | "healthy" | "context";
+
+/** What nights are like at his house. Picks which version of the first step he sees. */
+export type Nights = "baby" | "kid" | "quiet" | "shifts";
 
 export interface QuizOption {
   label: string;
   type: OptionType;
   points: number;
+  /** Only on the question about nights. */
+  nights?: Nights;
 }
 
 export interface QuizQuestion {
@@ -32,7 +37,7 @@ export interface QuizQuestion {
 // belongs to which type. Keep it mixed when you edit.
 export const QUESTIONS: QuizQuestion[] = [
   {
-    prompt: "you're about to switch from work to home. what's running in your head?",
+    prompt: "the evening rush at home is about to start. what's running in your head?",
     options: [
       {
         label: "still working the problems. you never really clock out.",
@@ -60,20 +65,6 @@ export const QUESTIONS: QuizQuestion[] = [
     ],
   },
   {
-    prompt: "your kid melts down in public. what's your honest first reaction?",
-    options: [
-      { label: "you go cold and handle it like a machine.", type: "ghost", points: 2 },
-      { label: "heat shoots up. you're one breath from losing it.", type: "bouncer", points: 3 },
-      { label: "you're too wiped to react. you just want it to stop.", type: "sleeper", points: 2 },
-      { label: "you stay calm and help them through it.", type: "healthy", points: 0 },
-      {
-        label: "mostly you're annoyed it's eating time you don't have.",
-        type: "engine",
-        points: 2,
-      },
-    ],
-  },
-  {
     prompt: "it's 9pm and the house is finally quiet. what do you actually do?",
     options: [
       { label: "fight to stay awake, or you're already gone.", type: "sleeper", points: 3 },
@@ -92,16 +83,6 @@ export const QUESTIONS: QuizQuestion[] = [
     ],
   },
   {
-    prompt: "how does your body feel right now?",
-    options: [
-      { label: "pretty good. you're looking after it.", type: "healthy", points: 0 },
-      { label: "tight everywhere. jaw, shoulders, braced for impact.", type: "bouncer", points: 3 },
-      { label: "heavy and drained no matter how much you sleep.", type: "sleeper", points: 3 },
-      { label: "you've stopped noticing it.", type: "ghost", points: 2 },
-      { label: "you're ignoring it. no time to deal with it.", type: "engine", points: 2 },
-    ],
-  },
-  {
     prompt: "how have you slept the last few weeks?",
     options: [
       { label: "your brain won't stop going through tomorrow.", type: "engine", points: 2 },
@@ -113,6 +94,30 @@ export const QUESTIONS: QuizQuestion[] = [
         points: 3,
       },
       { label: "you sleep fine and wake up okay.", type: "healthy", points: 0 },
+    ],
+  },
+  {
+    prompt: "what are nights like at your house?",
+    options: [
+      {
+        label: "there's a baby. sleep comes in pieces.",
+        type: "context",
+        points: 0,
+        nights: "baby",
+      },
+      {
+        label: "an older kid wakes up most nights.",
+        type: "context",
+        points: 0,
+        nights: "kid",
+      },
+      { label: "mostly quiet. nobody wakes you.", type: "context", points: 0, nights: "quiet" },
+      {
+        label: "you work nights, or your shifts keep moving.",
+        type: "context",
+        points: 0,
+        nights: "shifts",
+      },
     ],
   },
   {
@@ -139,81 +144,40 @@ export const QUESTIONS: QuizQuestion[] = [
       { label: "that you're too drained to be who they need.", type: "sleeper", points: 3 },
     ],
   },
-  {
-    prompt: "when did you last do something just because you wanted to?",
-    options: [
-      {
-        label: "you can't remember. it feels selfish with so much undone.",
-        type: "engine",
-        points: 3,
-      },
-      { label: "too long ago. any free time goes to sleep.", type: "sleeper", points: 2 },
-      { label: "you can't think of what that would even be.", type: "ghost", points: 3 },
-      { label: "recently. you protect that time.", type: "healthy", points: 0 },
-      { label: "you tried, but you were too wound up to enjoy it.", type: "bouncer", points: 2 },
-    ],
-  },
-  {
-    prompt: "it's a year from now and nothing has changed. how does that feel?",
-    options: [
-      { label: "good. you'd take another year like this.", type: "healthy", points: 0 },
-      { label: "like you'd be a stranger to yourself.", type: "ghost", points: 3 },
-      {
-        label: "dread. you'll have worn down the people at home by then.",
-        type: "bouncer",
-        points: 3,
-      },
-      {
-        label: "fine, as long as you're getting things done. that's what scares you.",
-        type: "engine",
-        points: 3,
-      },
-      {
-        label: "you can't even picture it. too tired to think that far out.",
-        type: "sleeper",
-        points: 2,
-      },
-    ],
-  },
-  {
-    prompt: "you get one free hour. nobody needs you. what happens?",
-    options: [
-      {
-        label: "you reach for your phone and look up an hour later, not sure where it went.",
-        type: "ghost",
-        points: 2,
-      },
-      {
-        label: "you fill it with something productive without thinking.",
-        type: "engine",
-        points: 3,
-      },
-      { label: "you sleep, or wish you could.", type: "sleeper", points: 3 },
-      { label: "you can't settle. restless, on edge.", type: "bouncer", points: 2 },
-      { label: "you do something that fills you back up.", type: "healthy", points: 0 },
-    ],
-  },
 ];
+
+/** The answer here decides a tie between two types, because it's the one he feels most. */
+const WORST_QUESTION = QUESTIONS.findIndex((q) => q.prompt.startsWith("what do you feel worst"));
 
 export interface ResultContent {
   name: string;
   headline: string;
-  whatsHappening: string;
-  mistake: string;
+  /** Something he couldn't get from his own answers. Repeating them back is not a result. */
+  insight: string[];
+  /** Habit 1 as one thing to do today, for the nights he has. `quiet` is the fallback. */
+  firstStep: { quiet: string } & Partial<Record<Nights, string>>;
   protocol: string[];
   shareLine: string;
 }
 
+// `firstStep` is always habit 1 (`protocol[0]`) made concrete. The PDF opens with
+// the same habit, so change the two together.
 export const RESULTS: Record<DepletionType, ResultContent> = {
   ghost: {
     name: "the Ghost",
-    headline: "you're here, but you're not.",
-    whatsHappening:
-      "identity depletion. you've given so much for so long there's no \"you\" left under the Dad, the worker, the provider. you're not angry. you're not even sad. you're just gone. autopilot got you through, and now autopilot is all you've got.",
-    mistake:
-      "waiting to \"feel like\" doing something before you do it. the feeling comes back after you act, not before. you're waiting for a signal that won't show up on its own.",
+    headline: "you didn't stop caring. you ran out.",
+    insight: [
+      "going numb doesn't mean you're a bad dad. it's often what's left after pushing everything down for a long time. you turned the volume down on the hard stuff, and the good stuff went quiet with it.",
+      "here's the trap. you're waiting to feel like yourself before you do anything about it. it usually works the other way around. you do one small thing, flat as you are, and the feeling shows up later.",
+    ],
+    firstStep: {
+      quiet:
+        "take ten minutes today for something you liked before you were a dad. a record, a walk, a few pages, shooting hoops. you don't have to enjoy it. you just have to do it.",
+      baby: "ten free minutes won't show up on their own with a baby, so attach it to something you already do. put on an album you loved before kids while you wash the bottles or push the stroller. you don't have to enjoy it. you just have to do it.",
+      kid: "you may not get ten free minutes, so attach it to something you already do. put on an album you loved before kids while you do the dishes or make lunches. you don't have to enjoy it. you just have to do it.",
+    },
     protocol: [
-      "one real thing a day. ten minutes on something that's yours. not the family's, not work's. a walk, a record, a page. small. yours.",
+      "one real thing a day. ten minutes on something that's yours. not the family's, not work's. a walk, a record, a page. if ten free minutes don't exist, attach it to a chore: your music while you wash the bottles counts.",
       "name one thing you felt, out loud or written, once a day. not to fix it. just to prove the wiring still works.",
       "fifteen minutes undistracted with your kid, phone in another room. presence is a muscle. start small enough that you'll actually do it.",
     ],
@@ -221,13 +185,19 @@ export const RESULTS: Record<DepletionType, ResultContent> = {
   },
   engine: {
     name: "the Engine",
-    headline: "you never stop, and that's the problem.",
-    whatsHappening:
-      "output depletion. you turned yourself into a productivity machine. your worth got tied to tasks done, and now stopping feels like failing. but engines that never cool down seize up. you're not heading for burnout someday. you're in it. you just move fast enough to outrun the feeling.",
-    mistake:
-      "treating rest as a reward you earn after the list is done. the list is never done. rest isn't the prize. it's the maintenance that keeps the engine running.",
+    headline: "your body's home. your brain's still on shift.",
+    insight: [
+      "getting ahead won't quiet your head, because the list fills back up. unfinished work keeps poking at you until your brain trusts there's a plan for it.",
+      "so you don't have to finish. you have to decide exactly what you'll pick up next, and when. in one set of studies, people who made a specific plan for an unfinished job stopped having it interrupt them, before they'd done any of it.",
+    ],
+    firstStep: {
+      quiet:
+        "pick a time to stop work today. five minutes before it, write down the first thing you'll do tomorrow and when you'll do it. then put work away for the night.",
+      baby: "a set time won't survive a baby, so use a moment instead. before you pick up the baby this evening, write down the first thing you'll do tomorrow and when. then the phone goes in a drawer until the baby's down.",
+      kid: "a set time may not survive bedtime, so use a moment instead. before you start the bedtime routine, write down the first thing you'll do tomorrow and when. then the phone goes in a drawer, and work stays closed after they're down.",
+    },
     protocol: [
-      "one hard stop a day. pick a time. when you hit it, you're done working. the world keeps spinning. test it.",
+      "one hard stop a day. just before it, write down the first thing you'll do tomorrow and when. then you're done working. if your day won't hold a set time, stop at a moment instead: when you pick up your kid, work is over.",
       "ten minutes of doing nothing productive. no podcast, no learning, no optimizing. just sit. this will feel insane. do it anyway.",
       "write down one thing you did that mattered that wasn't a task. showed up. listened. were there. retrain what counts.",
     ],
@@ -235,42 +205,76 @@ export const RESULTS: Record<DepletionType, ResultContent> = {
   },
   bouncer: {
     name: "the Bouncer",
-    headline: "you're on a hair trigger and you hate it.",
-    whatsHappening:
-      "regulation depletion. you spend the whole day holding it together, and by the time you're home the tank that controls your reactions is empty. so you snap. then you feel like garbage. then you swear you won't again, and you do. it's not a character flaw. it's a depleted system with no margin left.",
-    mistake:
-      "trying to control the snap in the moment. by then it's too late. the fix isn't more willpower at 6pm. it's refueling the tank earlier so there's something left to draw on.",
+    headline: "the snap starts hours before you snap.",
+    insight: [
+      "it's rarely about the spilled milk. by the time you yell, you've usually been running hot for hours: no food, no break, noise the whole time. trying harder in that moment is the worst place to fix it, so the work moves to earlier in the day.",
+      'and when you do lose it, what you do next counts. go back and say it plainly: "i yelled. that wasn\'t okay, and it wasn\'t your fault. i\'m sorry." short, no speech, no "but".',
+    ],
+    firstStep: {
+      quiet:
+        "before you walk into the noise today, stop for ninety seconds. the car, the hallway, the bathroom with the door shut. three slow breaths, and eat something if you haven't. then go in.",
+      baby: "take ninety seconds before you take over the baby: three slow breaths, and eat something if you haven't. if the crying is getting to you, lay the baby on their back in an empty crib, close the door and step away. ten minutes of crying in a safe crib is okay. go back when you're calm.",
+      kid: 'when they call you tonight, stop outside their door for ninety seconds. three slow breaths, then go in. if you feel it rising in there, say "i need a minute" and step into the hall, or swap with someone if you can.',
+    },
     protocol: [
-      "a 90-second reset before you walk in the door. car still in park. three slow breaths. decide who you want to be when you open it. you're not home until you've done it.",
+      "a 90-second reset before you walk into the noise. the car, the hallway, the bathroom with the door shut. three slow breaths. eat something if you haven't. decide who you want to be when you open the door.",
       "one physical release a day. walk, lift, push-ups, anything that burns off the braced energy your body is holding. the tension has to go somewhere.",
-      'when the heat rises, name it: "i\'m spiking." that one second buys you a gap. but know what this is — the airbag, not the brakes. habits 1 and 2 are the brakes.',
+      'when the heat rises, name it: "i\'m spiking." that one second buys you a gap. but know what this is: the airbag, not the brakes. habits 1 and 2 are the brakes.',
     ],
     shareLine: "i got the Bouncer. which dad are you?",
   },
   sleeper: {
     name: "the Sleeper",
-    headline: "you're worn out, and you've started calling it normal.",
-    whatsHappening:
-      "physical depletion. the most basic system is offline. you're not getting real rest, so everything else, your patience, your focus, your body, your mood, runs on fumes. you've normalized exhaustion until you think this is just what being a Dad feels like. it's not. you're depleted at the root.",
-    mistake:
-      "treating sleep as the thing that gives when life gets full. maybe that's late-night scrolling. maybe it's a kid who won't sleep. you can't control all of it, so protect the part you can.",
+    headline: "you don't need more willpower. you need one solid stretch.",
+    insight: [
+      "broken sleep can hit your mood harder than short sleep. in one study, after two nights, people who were woken again and again had lost more than twice as much of their good mood as people who slept just as little in one piece.",
+      "so stop chasing eight hours you can't get right now. go after one stretch nobody interrupts. and if you sleep a full night and still wake up wrecked, or you snore loudly, ask a doctor about sleep apnea. no habit fixes that one.",
+    ],
+    firstStep: {
+      quiet:
+        "tonight, take your twenty minutes right after the kids go down. before the dishes, before the phone. then lights out. a lot of late nights are really about getting some time back, so take it first.",
+      baby: "split tonight into two shifts, say before 1am and after. whoever's off sleeps in another room if you've got one. can't split it, or you're on your own? go to bed when the baby does and leave the dishes. and if you're nodding off holding the baby, put them in the crib first. a couch or armchair is a dangerous place to fall asleep with them.",
+      kid: "split the wake-ups tonight: one of you takes everything before 2am, the other takes everything after. on your own? go to bed when your kid does, and leave the dishes. the early hours are your best shot at one solid stretch.",
+      shifts:
+        "pick the block you'll sleep after your next shift and treat it like night. dark room, phone in another room, and tell everyone at home the exact hours you're not to be woken unless it's an emergency.",
+    },
     protocol: [
-      "a hard bedtime, same time every night. pick it, defend it like an appointment, and charge the phone across the room when you hit it. this is the whole game.",
-      "the twenty minutes before that bedtime are yours. a book, a shower, the garage, nothing at all. you're not giving up your time. you're moving it in front of the bedtime instead of stealing it from the far side.",
-      "ten minutes of daylight and movement in the morning. it sets the clock that runs the whole system. cheap, fast, works.",
+      "protect one solid stretch of sleep every day. if a kid is up at night, split it into shifts, or go down when they do. if the house is quiet, pick a lights-out and keep it. charge the phone across the room.",
+      "twenty minutes that are yours before that stretch starts. a book, a shower, the garage, nothing at all. not the phone. you're not giving up your time, you're taking it first instead of taking it out of your sleep.",
+      "ten minutes of daylight and movement after you wake up. it helps set the clock your sleep runs on. cheap, fast, works with a stroller.",
     ],
     shareLine: "i got the Sleeper. which dad are you?",
   },
 };
 
+/** One line on how his type and his runner-up feed each other. Keyed both ways by `pairLine()`. */
+const PAIR_LINES: Record<string, string> = {
+  "ghost+engine":
+    "staying busy can be how you avoid noticing the numb part. when you stop and it feels flat, that's not a sign to get back to work.",
+  "ghost+bouncer":
+    "flat most of the day, then a snap that seems to come out of nowhere. it doesn't. you've just stopped noticing the warning signs.",
+  "ghost+sleeper":
+    "being short on sleep can make everything feel flat. fix the sleep first. if you catch up and it's still flat after two weeks, tell a doctor.",
+  "engine+bouncer":
+    "your family gets the leftovers of your workday. a lot of what sets you off is being interrupted, not what they did.",
+  "engine+sleeper":
+    "work runs late, so your own time starts late, so your sleep starts late. fix the start of the evening and the end gets easier.",
+  "bouncer+sleeper":
+    "short sleep makes a short fuse. some of what feels like a temper problem is a sleep problem.",
+};
+
+export function pairLine(a: DepletionType, b: DepletionType): string {
+  return PAIR_LINES[`${a}+${b}`] ?? PAIR_LINES[`${b}+${a}`];
+}
+
 /** Shown instead of a type when a Dad picks mostly healthy answers. He has no plan to sign up for. */
 export const STEADY_RESULT = {
   name: "the Steady Dad",
   headline: "you're doing alright. keep it that way.",
-  whatsHappening:
-    "you've got some rest, some patience and some time that's yours. that doesn't happen by accident, and it's easy to lose in a busy month.",
-  whatToDo:
-    "pick the one habit that keeps you steady and protect it this week. then send this to a dad who could use it.",
+  insight:
+    "you've got some rest, some patience and some time that's yours. it's easy to lose in a busy month, and it usually goes one skipped thing at a time. work out which habit is holding the rest up, and don't let that one be the first to go.",
+  firstStep:
+    "you've got something to give right now. pick one dad you know and ask him how he's really doing this week. when he says \"fine\", ask again.",
   shareLine: "i got the Steady Dad. which dad are you?",
 };
 
@@ -289,32 +293,34 @@ export type Scores = Record<DepletionType, number>;
 
 export const emptyScores = (): Scores => ({ ghost: 0, engine: 0, bouncer: 0, sleeper: 0 });
 
+const isDepletion = (t: OptionType): t is DepletionType => t !== "healthy" && t !== "context";
+
 export function computeScores(answers: (number | undefined)[]): Scores {
   const scores = emptyScores();
   answers.forEach((idx, qi) => {
     if (idx === undefined) return;
     const opt = QUESTIONS[qi]?.options[idx];
-    if (opt && opt.type !== "healthy") scores[opt.type] += opt.points;
+    if (opt && isDepletion(opt.type)) scores[opt.type] += opt.points;
   });
   return scores;
 }
 
 // how many questions each type was actually picked in (healthy excluded).
-// used as the first tiebreak when two types tie on points.
+// used as a tiebreak, and to decide whether a second type is worth naming.
 export function computeCounts(answers: (number | undefined)[]): Scores {
   const counts = emptyScores();
   answers.forEach((idx, qi) => {
     if (idx === undefined) return;
     const opt = QUESTIONS[qi]?.options[idx];
-    if (opt && opt.type !== "healthy") counts[opt.type] += 1;
+    if (opt && isDepletion(opt.type)) counts[opt.type] += 1;
   });
   return counts;
 }
 
 export type QuizOutcome = DepletionType | "steady";
 
-// starting cutoff, adjust against real responses.
-export const STEADY_MIN_HEALTHY = 8;
+// out of the 6 scored questions. starting cutoff, adjust against real responses.
+export const STEADY_MIN_HEALTHY = 5;
 
 export function countHealthy(answers: (number | undefined)[]): number {
   return answers.filter(
@@ -325,37 +331,41 @@ export function countHealthy(answers: (number | undefined)[]): number {
 /** What the result screen shows: the Steady Dad, or a depletion type. */
 export function computeOutcome(answers: (number | undefined)[]): QuizOutcome {
   if (countHealthy(answers) >= STEADY_MIN_HEALTHY) return "steady";
-  return computeResult(computeScores(answers), computeCounts(answers));
+  return computeResult(answers);
 }
 
-export function computeResult(scores: Scores, counts: Scores): DepletionType {
+export function computeResult(answers: (number | undefined)[]): DepletionType {
+  const scores = computeScores(answers);
+  const counts = computeCounts(answers);
   const maxPoints = Math.max(...TIEBREAK_PRIORITY.map((t) => scores[t]));
   let candidates = TIEBREAK_PRIORITY.filter((t) => scores[t] === maxPoints);
-  // first tiebreak: the type the Dad selected most often.
-  if (candidates.length > 1) {
-    const maxCount = Math.max(...candidates.map((t) => counts[t]));
-    candidates = candidates.filter((t) => counts[t] === maxCount);
+  if (candidates.length === 1) return candidates[0];
+  // first tiebreak: what he said he feels worst about.
+  const worst = QUESTIONS[WORST_QUESTION]?.options[answers[WORST_QUESTION] ?? -1]?.type;
+  const felt = candidates.find((t) => t === worst);
+  if (felt) return felt;
+  // second: the type he picked most often. last: the fixed priority order.
+  const maxCount = Math.max(...candidates.map((t) => counts[t]));
+  candidates = candidates.filter((t) => counts[t] === maxCount);
+  return candidates[0];
+}
+
+/** The second type, if he picked it at least twice. One stray answer isn't worth naming. */
+export function computeRunnerUp(
+  answers: (number | undefined)[],
+  type: DepletionType,
+): DepletionType | null {
+  const scores = computeScores(answers);
+  const counts = computeCounts(answers);
+  const others = TIEBREAK_PRIORITY.filter((t) => t !== type && counts[t] >= 2);
+  others.sort((a, b) => scores[b] - scores[a]);
+  return others[0] ?? null;
+}
+
+export function nightsFrom(answers: (number | undefined)[]): Nights {
+  for (const [qi, idx] of answers.entries()) {
+    const nights = idx === undefined ? undefined : QUESTIONS[qi]?.options[idx]?.nights;
+    if (nights) return nights;
   }
-  // final tiebreak: fixed priority order (TIEBREAK_PRIORITY is already in order).
-  return TIEBREAK_PRIORITY.find((t) => candidates.includes(t)) ?? "ghost";
-}
-
-// total type points across all answers (healthy scores 0, so it just lowers
-// the total). drives the severity read.
-export function computeSeverity(scores: Scores): number {
-  return scores.ghost + scores.engine + scores.bouncer + scores.sleeper;
-}
-
-export type SeverityId = "a-little-low" | "running-low" | "running-on-empty";
-
-export interface SeverityBand {
-  id: SeverityId;
-  label: string;
-}
-
-// starting bands, calibrate against real responses.
-export function severityBand(total: number): SeverityBand {
-  if (total >= 23) return { id: "running-on-empty", label: "running on empty" };
-  if (total >= 14) return { id: "running-low", label: "running low" };
-  return { id: "a-little-low", label: "a little low" };
+  return "quiet";
 }

@@ -71,7 +71,7 @@ function Plan() {
         <p className="mt-10 text-base text-muted-foreground">
           don't know your type?{" "}
           <Link to="/quiz" className="text-foreground underline underline-offset-4">
-            take the 3-minute quiz
+            take the 2-minute quiz
           </Link>
           .
         </p>

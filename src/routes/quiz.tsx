@@ -6,12 +6,12 @@ import {
   RESULTS,
   STEADY_RESULT,
   computeOutcome,
-  computeScores,
-  computeSeverity,
+  computeRunnerUp,
+  nightsFrom,
+  pairLine,
   planSignupUrl,
-  severityBand,
   type DepletionType,
-  type SeverityBand,
+  type Nights,
 } from "@/lib/quiz-data";
 import { loadAnswers, saveAnswers, saveType, type Answers } from "@/lib/quiz-session";
 import { SITE_URL, absoluteUrl } from "@/lib/site";
@@ -42,7 +42,7 @@ export const Route = createFileRoute("/quiz")({
       { title: "take the quiz — which dad are you" },
       {
         name: "description",
-        content: "eleven questions. 3 minutes. find your depletion type.",
+        content: "seven questions, about two minutes. find out which dad you are right now.",
       },
       { name: "robots", content: "noindex" },
       { name: "theme-color", content: "#fff7ed" },
@@ -145,9 +145,11 @@ function QuizRoute() {
 
   const result = useMemo(() => {
     if (step !== "result" || answers.includes(undefined)) return null;
+    const outcome = computeOutcome(answers);
     return {
-      outcome: computeOutcome(answers),
-      band: severityBand(computeSeverity(computeScores(answers))),
+      outcome,
+      runnerUp: outcome === "steady" ? null : computeRunnerUp(answers, outcome),
+      nights: nightsFrom(answers),
     };
   }, [step, answers]);
 
@@ -174,9 +176,14 @@ function QuizRoute() {
           />
         )}
 
-        {result?.outcome === "steady" && <SteadyScreen onRetake={reset} />}
+        {result?.outcome === "steady" && <SteadyScreen nights={result.nights} onRetake={reset} />}
         {result && result.outcome !== "steady" && (
-          <ResultScreen type={result.outcome} band={result.band} onRetake={reset} />
+          <ResultScreen
+            type={result.outcome}
+            runnerUp={result.runnerUp}
+            nights={result.nights}
+            onRetake={reset}
+          />
         )}
       </div>
     </main>
@@ -317,11 +324,13 @@ const bodyText = "text-base leading-relaxed text-foreground/90 sm:text-lg";
 
 function ResultScreen({
   type,
-  band,
+  runnerUp,
+  nights,
   onRetake,
 }: {
   type: DepletionType;
-  band: SeverityBand;
+  runnerUp: DepletionType | null;
+  nights: Nights;
   onRetake: () => void;
 }) {
   const r = RESULTS[type];
@@ -329,23 +338,30 @@ function ResultScreen({
   return (
     <section>
       <ResultHeading label="your type" name={r.name} headline={r.headline} />
-      <p className="rise rise-3 mt-6 inline-block rounded-full border-2 border-border bg-[#f97316] px-4 py-1 text-sm font-bold text-foreground">
-        depletion level: {band.label}
-      </p>
 
       <div className="rise rise-4 mt-10 space-y-10">
-        <Block label="what's happening">
-          <p className={bodyText}>{r.whatsHappening}</p>
-        </Block>
-
-        <Block label="the #1 mistake your type makes">
-          <p className={bodyText}>{r.mistake}</p>
+        <Block label="what you might not see">
+          <div className="space-y-4">
+            {r.insight.map((p) => (
+              <p key={p} className={bodyText}>
+                {p}
+              </p>
+            ))}
+            {runnerUp && (
+              <p className={bodyText}>
+                <span className="font-bold text-foreground">
+                  you've also got some of {RESULTS[runnerUp].name} in you.
+                </span>{" "}
+                {pairLine(type, runnerUp)}
+              </p>
+            )}
+          </div>
         </Block>
 
         {/* One habit, because that is how the 14-day plan starts. All three on day 1 is
             what the plan warns against. */}
-        <Block label="start with this one today">
-          <p className={bodyText}>{r.protocol[0]}</p>
+        <Block label="do this first">
+          <p className={bodyText}>{r.firstStep[nights] ?? r.firstStep.quiet}</p>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
             two more habits join on day 4 and day 8. the 14-day plan shows you when and how.
           </p>
@@ -358,8 +374,8 @@ function ResultScreen({
             the 14-day rebuild for {r.name}.
           </p>
           <p className="mt-4 text-base leading-relaxed text-foreground/90">
-            an eight-page pdf. what to do on each of the fourteen days, and a box to tick every
-            night. put in your email on the next page and it's yours.
+            an eight-page pdf that starts with the step above. what to do on each of the fourteen
+            days, and a box to tick every night. put in your email on the next page and it's yours.
           </p>
           <a
             href={planSignupUrl(type)}
@@ -381,23 +397,23 @@ function ResultScreen({
           primary={false}
           onRetake={onRetake}
         />
-        <HelpNote />
+        <HelpNote bouncer={type === "bouncer" || runnerUp === "bouncer"} baby={nights === "baby"} />
       </div>
     </section>
   );
 }
 
-function SteadyScreen({ onRetake }: { onRetake: () => void }) {
+function SteadyScreen({ nights, onRetake }: { nights: Nights; onRetake: () => void }) {
   const r = STEADY_RESULT;
   return (
     <section>
       <ResultHeading label="your result" name={r.name} headline={r.headline} />
       <div className="rise rise-4 mt-10 space-y-10">
-        <Block label="what's happening">
-          <p className={bodyText}>{r.whatsHappening}</p>
+        <Block label="what you might not see">
+          <p className={bodyText}>{r.insight}</p>
         </Block>
-        <Block label="what to do">
-          <p className={bodyText}>{r.whatToDo}</p>
+        <Block label="do this first">
+          <p className={bodyText}>{r.firstStep}</p>
         </Block>
         <ShareCard
           shareLine={r.shareLine}
@@ -405,7 +421,7 @@ function SteadyScreen({ onRetake }: { onRetake: () => void }) {
           primary
           onRetake={onRetake}
         />
-        <HelpNote />
+        <HelpNote baby={nights === "baby"} />
       </div>
     </section>
   );
@@ -469,16 +485,43 @@ function ShareCard({
   );
 }
 
-function HelpNote() {
+const HelpLine = ({ tel, children }: { tel: string; children: React.ReactNode }) => (
+  <a
+    href={`tel:${tel}`}
+    className="whitespace-nowrap font-bold text-foreground underline underline-offset-4"
+  >
+    {children}
+  </a>
+);
+
+/**
+ * Numbers were checked on 2026-12-29: Postpartum Support International
+ * (postpartum.net/get-help/help-for-dads) and Childhelp (kidshealth.org/en/parents/child-abuse.html).
+ */
+function HelpNote({ bouncer = false, baby = false }: { bouncer?: boolean; baby?: boolean }) {
   return (
-    <p className="text-base leading-relaxed text-muted-foreground">
-      this quiz isn't a medical test. if you've felt low, angry or numb most days for two weeks,
-      tell your doctor. if you're thinking about hurting yourself, call or text{" "}
-      <a href="tel:988" className="font-bold text-foreground underline underline-offset-4">
-        988
-      </a>{" "}
-      any time, day or night, in the US.
-    </p>
+    <div className="space-y-4 text-base leading-relaxed text-muted-foreground">
+      <p>
+        this quiz isn't a medical test. if you've felt low, angry or numb most days for two weeks,
+        tell your doctor. if you're thinking about hurting yourself, call or text{" "}
+        <HelpLine tel="988">988</HelpLine> any time, day or night, in the US.
+      </p>
+      {bouncer && (
+        <p>
+          if you're ever worried you might hurt your kid, get them somewhere safe, step away, and
+          call or text Childhelp at <HelpLine tel="+18004224453">800-422-4453</HelpLine>. it's there
+          for parents too, not just for reporting someone.
+        </p>
+      )}
+      {baby && (
+        <p>
+          about 1 in 10 new dads gets depressed, and in men it can look like anger or working all
+          the time. Postpartum Support International helps dads too: call or text{" "}
+          <HelpLine tel="+18009444773">800-944-4773</HelpLine>, leave a message, and a volunteer
+          gets back to you.
+        </p>
+      )}
+    </div>
   );
 }
 

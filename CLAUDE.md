@@ -32,7 +32,7 @@ Prettier violations, so run `bun run lint -- --fix` before committing.
 
 ## Application
 
-"Which Dad Are You" (WDAY) — an 11-question quiz that scores users into one of
+"Which Dad Are You" (WDAY) — a 7-question quiz that scores users into one of
 four depletion archetypes (ghost, engine, bouncer, sleeper), or a Steady Dad result, and offers
 them a 14-day rebuild PDF by email through Followrs.
 
@@ -43,15 +43,22 @@ them a 14-day rebuild PDF by email through Followrs.
 - `src/routes/index.tsx` — landing page with CTA linking to `/quiz`.
 - `src/lib/site.ts` — `SITE_URL` / `absoluteUrl()` / `OG_IMAGE`. Every `og:*` and `canonical` tag must go through these; scrapers do not resolve relative paths. Override the origin with `VITE_SITE_URL` (see `.env.example`).
 
-**Scoring:** three steps. **Steady Dad** — 8 or more `healthy` answers
-(`STEADY_MIN_HEALTHY`) gives this result, with no type and no plan offer.
-**Type** — otherwise each answer adds points to one archetype, highest total
-wins, ties break by most-selected type then the fixed priority
-`bouncer > ghost > sleeper > engine`. **Severity** — the sum of all type points,
-banded by `severityBand()`. Every question has one `healthy` option that scores 0.
-Option order is mixed by hand so no position belongs to one type. Full spec in
+**Scoring:** six of the seven questions are scored. **Steady Dad**: 5 or more
+`healthy` answers (`STEADY_MIN_HEALTHY`) gives this result, with no type and no
+plan offer. **Type**: otherwise each answer adds points to one archetype and the
+highest total wins. Ties go to his "feel worst about" answer, then the
+most-selected type, then `bouncer > ghost > sleeper > engine`. **Runner-up**: a
+second type he picked twice or more is named, with one line on how the two feed
+each other (`pairLine()`). The seventh question, about nights, is not scored. It
+picks which version of the first step he sees (`firstStep`). Option order is
+mixed by hand so no position belongs to one type. Full spec in
 `quiz-questions.md` and `quiz-scoring.md`; keep those in sync when the quiz
 changes.
+
+**Result copy:** `insight` must tell a Dad something he didn't already say in his
+answers. `firstStep` is habit 1 made concrete for his nights, so change it
+together with `protocol[0]`. Health claims and phone numbers need a source you
+have read; the ones in use are listed in `quiz-scoring.md`.
 
 **Quiz state:** the step is in the URL (`?q=3`, `?q=result`) so the back button
 works, answers are in `sessionStorage`, and the type is in `localStorage` so
