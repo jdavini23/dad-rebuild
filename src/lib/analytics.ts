@@ -4,7 +4,7 @@ import { pageview } from "@vercel/analytics";
  * Quiz steps are counted as page views, not custom events, because custom
  * events need a paid Vercel plan. They show up under Pages in Web Analytics:
  *
- *   /quiz/question-1 … /quiz/question-11
+ *   /quiz/question-1 … /quiz/question-7
  *   /quiz/result/<type or steady>
  *   /quiz/get-plan/<type>            the signup button was clicked
  */

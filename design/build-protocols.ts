@@ -4,8 +4,8 @@
  *   bun run design/build-protocols.ts
  *
  * Content comes from two places and neither is this file:
- *   - the three daily non-negotiables, the headline, the "what's happening"
- *     and "mistake" copy → `RESULTS` in `src/lib/quiz-data.ts` (same copy the
+ *   - the three daily non-negotiables, the headline, the "what you might
+ *     not see" and rough-nights copy → `RESULTS` in `src/lib/quiz-data.ts` (same copy the
  *     result screen renders, so the PDF can never drift from the web result)
  *   - the 14 days, the phases, and the closing pages → `protocol-content.ts`
  *
@@ -33,11 +33,11 @@ const TMP_DIR = resolve(ROOT, "node_modules/.cache/wday-protocols");
 const FONT_CSS = resolve(ROOT, "design/fonts/brand-embed.css");
 const LOGO = `data:image/svg+xml;base64,${readFileSync(resolve(ROOT, "public/brand/logo-light.svg")).toString("base64")}`;
 
-const DEPLETION: Record<DepletionType, string> = {
-  ghost: "identity depletion",
-  engine: "output depletion",
-  bouncer: "regulation depletion",
-  sleeper: "physical depletion",
+const RUNNING_LOW: Record<DepletionType, string> = {
+  ghost: "time that's yours",
+  engine: "an off switch",
+  bouncer: "patience",
+  sleeper: "unbroken sleep",
 };
 
 const CHROME_CANDIDATES = [
@@ -231,7 +231,7 @@ h2 { font-size: 21pt; margin-bottom: 12pt; }
 p.body { font-size: 11.5pt; line-height: 1.6; }
 p.body + p.body { margin-top: 11pt; }
 
-.gap { height: 30pt; }
+.gap { height: 21pt; }
 
 /* The hard offset shadow is a solid box-shadow with no blur, so it prints as a
    plain vector shape. */
@@ -329,7 +329,7 @@ function coverPage(type: DepletionType): string {
     <div class="meta">
       <div>
         <span class="small">what's running low</span>
-        <span class="v">${esc(DEPLETION[type])}</span>
+        <span class="v">${esc(RUNNING_LOW[type])}</span>
       </div>
       <div>
         <span class="small">commitment</span>
@@ -342,6 +342,13 @@ function coverPage(type: DepletionType): string {
 </section>`;
 }
 
+/** Habit 1 for the houses where the plain version won't survive. Same copy as the result screen. */
+const ROUGH_NIGHTS = [
+  { nights: "baby", label: "with a baby:" },
+  { nights: "kid", label: "with an older kid who wakes up:" },
+  { nights: "shifts", label: "if you work nights:" },
+] as const;
+
 function diagnosisPage(type: DepletionType, page: number): string {
   const r = RESULTS[type];
   const p = PROTOCOLS[type];
@@ -349,13 +356,18 @@ function diagnosisPage(type: DepletionType, page: number): string {
 <section class="page">
   ${runner(type)}
 
-  <h2>what's happening</h2>
-  <p class="body">${esc(r.whatsHappening)}</p>
+  <h2>what you might not see</h2>
+  ${r.insight.map((b) => `<p class="body">${esc(b)}</p>`).join("")}
 
   <div class="gap"></div>
 
-  <h2>the #1 mistake your type makes</h2>
-  <p class="body">${esc(r.mistake)}</p>
+  <h2>if nights are rough at your house</h2>
+  ${ROUGH_NIGHTS.filter(({ nights }) => r.firstStep[nights])
+    .map(
+      ({ nights, label }) =>
+        `<p class="body"><b>${label}</b> ${esc(r.firstStep[nights] ?? "")}</p>`,
+    )
+    .join("")}
 
   <div class="gap"></div>
 
@@ -493,6 +505,24 @@ function closingPage(type: DepletionType, page: number): string {
 
   <h2>the one to keep</h2>
   <div class="keeper card">${esc(p.keeper)}</div>
+
+  <div class="gap"></div>
+
+  <h2>if it's more than tired</h2>
+  <p class="body">
+    if you've felt low, angry or numb most days for two weeks, tell your doctor. if you're
+    thinking about hurting yourself, call or text 988, any time, in the US.
+  </p>
+  ${
+    type === "bouncer"
+      ? `<p class="body">if you're ever worried you might hurt your kid, get them somewhere safe,
+    step away, and call or text Childhelp at 800-422-4453.</p>`
+      : ""
+  }
+  <p class="body">
+    new baby? about 1 in 10 new dads gets depressed. Postpartum Support International helps
+    dads too: call or text 800-944-4773.
+  </p>
 
   <div class="gap"></div>
 

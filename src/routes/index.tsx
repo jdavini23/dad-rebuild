@@ -6,16 +6,16 @@ import { absoluteUrl } from "@/lib/site";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Which Dad Are You — find your dad type in 3 minutes" },
+      { title: "Which Dad Are You — find your dad type in 2 minutes" },
       {
         name: "description",
         content:
-          "free 3-minute quiz that shows which kind of dad you are right now, with a 14-day plan to start rebuilding.",
+          "free 2-minute quiz that shows which kind of dad you are right now, with a 14-day plan to start rebuilding.",
       },
       { property: "og:title", content: "Which Dad Are You" },
       {
         property: "og:description",
-        content: "find out which dad you are in 3 minutes. get a 14-day rebuild protocol.",
+        content: "find out which dad you are in 2 minutes. get a free 14-day plan.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: absoluteUrl("/") },
@@ -73,8 +73,8 @@ function Landing() {
         </h1>
 
         <p className="rise rise-3 mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-          find out which kind of depleted you are, and get a 14-day plan to start rebuilding. three
-          minutes, eleven questions.
+          find out which kind of depleted you are, and get a 14-day plan to start rebuilding. seven
+          questions, about two minutes.
         </p>
 
         <div className="rise rise-4 mt-8 flex flex-col items-center gap-4">
@@ -92,7 +92,7 @@ function Landing() {
           <SectionTitle>what you walk away with</SectionTitle>
 
           <p className="mt-6 max-w-2xl text-xl leading-snug text-foreground sm:text-2xl">
-            in three minutes, you'll know what's actually draining you. that's more than most dads
+            in two minutes, you'll know what's actually draining you. that's more than most dads
             ever stop to find out.
           </p>
 
@@ -103,12 +103,12 @@ function Landing() {
                 body: "one of four. the specific way you're getting worn down, named, so you can stop wondering what's wrong with you.",
               },
               {
-                lead: "the one mistake keeping you stuck.",
-                body: "the move your type makes on repeat that quietly keeps the tank empty.",
+                lead: "the part you can't see from inside it.",
+                body: "why trying harder hasn't fixed it, and one thing to do about it today.",
               },
               {
                 lead: "a 14-day rebuild.",
-                body: 'three small daily habits, added one at a time and built for your type. not "sleep more, drink water." the actual first steps back.',
+                body: "three small daily habits, added one at a time and built for your type. the first step has a version for a house where a baby or a kid is up at night.",
               },
             ].map((item, i) => (
               <li key={i} className="brand-card p-6">
@@ -131,7 +131,7 @@ function Landing() {
 
           <ul className="mt-10 space-y-5 text-lg sm:text-xl">
             {[
-              "answer eleven honest questions. real moments from a real day, not a personality test.",
+              "answer seven honest questions. real moments from a real day, not a personality test.",
               "see your type and your first step right away. add your email to get the 14-day plan.",
               "run the fourteen days. notice what changes.",
             ].map((t, i) => (
@@ -160,7 +160,7 @@ function Landing() {
             {[
               "dads running on fumes who can't remember the last time they felt sharp.",
               "dads who've been telling themselves \"next week i'll get it together\" for about a year of next weeks.",
-              "dads who don't want therapy or another podcast. they want to know what's wrong and what to do monday morning.",
+              "dads with a newborn, a nine-year-old or both. your first step changes if someone's up at night.",
             ].map((t, i) => (
               <li key={i} className="flex gap-4 text-foreground">
                 <span
@@ -171,13 +171,6 @@ function Landing() {
               </li>
             ))}
           </ul>
-
-          <hr className="my-10 border-t-2 border-border/15" />
-
-          <p className="text-base text-muted-foreground sm:text-lg">
-            <span className="font-medium text-foreground">not for:</span> dads looking for
-            validation, or one more thing to listen to instead of doing the thing.
-          </p>
         </div>
       </section>
 
@@ -209,7 +202,7 @@ function Landing() {
         <div className="mx-auto max-w-5xl px-5 py-16 text-center sm:px-8 sm:py-24">
           <p className="brand-label text-lg">find out what's draining you</p>
           <h2 className="brand-heading mx-auto mt-3 max-w-3xl text-3xl leading-tight sm:text-5xl">
-            three minutes from now, you'll know what's draining you and what to do first.
+            two minutes from now, you'll know what's draining you and what to do first.
           </h2>
           <div className="mt-10 flex justify-center">
             <PrimaryCTA className="w-full sm:w-auto">show me my type</PrimaryCTA>

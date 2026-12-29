@@ -1,145 +1,122 @@
-# Which Dad Are You? — Scoring & Results (v3)
+# Which Dad Are You? Scoring and results (v4)
 
 Source: `src/lib/quiz-data.ts`
 
 ## How scoring works
 
-There are two outputs: a **type** (which depletion archetype) and a **severity** (how deep it runs).
+Six questions are scored. The one about nights is not.
 
-### Steady Dad
+1. **Steady Dad.** 5 or more `healthy` answers out of 6 (`STEADY_MIN_HEALTHY`) gives the Steady Dad result: no type, no plan offer. A starting value, to adjust against real responses.
+2. **Type.** Otherwise every answer adds its points to one type and the highest total wins.
+3. **Ties**, in order: the type of his "what do you feel worst about" answer, the type he picked most often, then `bouncer > ghost > sleeper > engine`.
+4. **Runner-up.** Any other type he picked at least twice is named, with one line on how the two feed each other.
+5. **First step.** The nights answer (`baby`, `kid`, `quiet`, `shifts`) picks the version of habit 1 he sees. A type with no version for his nights falls back to `quiet`.
 
-A Dad who picks the `healthy` answer on **8 or more of the 11** questions gets the Steady Dad result and no type (`computeOutcome()`). The cutoff is `STEADY_MIN_HEALTHY`, a starting value to calibrate against real responses. Everyone else gets a type.
+There is no depletion level any more. It only counted his own answers back to him.
 
-### Type
+Max points per type: ghost 16, engine 16, bouncer 16, sleeper 17.
 
-1. **Tally points.** Every answer adds its point value to one of four depletion types: `ghost`, `engine`, `bouncer`, `sleeper`. The `healthy` option scores 0 and is never a result type. (Points per option are in `quiz-questions.md`.)
-2. **Highest total wins.**
-3. **Tiebreak, in order:**
-   1. **Most-selected type** — among the types tied on points, the one the Dad picked in the most questions.
-   2. **Priority order** — if still tied: `bouncer > ghost > sleeper > engine`.
+## Sources for the health claims
 
-### Severity
-
-**Sum all type points across the 11 answers.** Fewer `healthy` picks means a higher total. Bands (starting values, calibrate against real responses):
-
-| Band | Total | Use |
-| --- | --- | --- |
-| a little low | 0–13 | real but early. lightest-touch result and offer. |
-| running low | 14–22 | the core case. standard result and offer. |
-| running on empty | 23+ | crisis range. hardest-hitting result, strongest offer. |
-
-The result screen shows the band as a subtle "depletion level: …" line.
-
-### Reference logic
-
-```ts
-const TIEBREAK_PRIORITY = ["bouncer", "ghost", "sleeper", "engine"];
-
-function computeResult(scores, counts) {
-  const maxPoints = Math.max(...TIEBREAK_PRIORITY.map((t) => scores[t]));
-  let candidates = TIEBREAK_PRIORITY.filter((t) => scores[t] === maxPoints);
-  if (candidates.length > 1) {
-    const maxCount = Math.max(...candidates.map((t) => counts[t]));
-    candidates = candidates.filter((t) => counts[t] === maxCount);
-  }
-  return TIEBREAK_PRIORITY.find((t) => candidates.includes(t)) ?? "ghost";
-}
-
-function severityBand(total) {
-  if (total >= 23) return { id: "running-on-empty", label: "running on empty" };
-  if (total >= 14) return { id: "running-low", label: "running low" };
-  return { id: "a-little-low", label: "a little low" };
-}
-```
-
-### Max points per type (verified)
-
-If a single type were picked on every question:
-
-| Type | Max points | Depletion |
-| --- | --- | --- |
-| ghost | 28 | identity depletion |
-| engine | 29 | output depletion |
-| bouncer | 29 | regulation depletion |
-| sleeper | 29 | physical depletion |
-
-All within a single point, so no type is materially advantaged. (The v2.1 spec listed bouncer and sleeper at 28; the actual ceilings are 29 each.)
-
----
+- Broken sleep and mood (31% against 12%): https://hub.jhu.edu/2015/10/30/quality-of-sleep-more-important-than-quantity
+- A specific plan stops unfinished work intruding: https://pubmed.ncbi.nlm.nih.gov/21688924/
+- Crying baby, safe crib, 10 to 15 minutes: https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/calming-a-fussy-baby.aspx
+- Couch and armchair risk: https://healthychildren.org/English/ages-stages/baby/sleep/Pages/safe-sleep-tips-for-sleep-deprived-parents.aspx
+- 1 in 10 dads, and the PSI number: https://www.postpartum.net/get-help/help-for-dads/
+- How it can look in men: https://utswmed.org/medblog/paternal-postpartum-depression/
+- Childhelp number, for parents too: https://kidshealth.org/en/parents/child-abuse.html
 
 ## Results
 
-### the Ghost — identity depletion
-**Headline:** you're here, but you're not.
+### the Ghost
 
-**What's happening:** identity depletion. you've given so much for so long there's no "you" left under the Dad, the worker, the provider. you're not angry. you're not even sad. you're just gone. autopilot got you through, and now autopilot is all you've got.
+**Headline:** you didn't stop caring. you ran out.
 
-**The #1 mistake:** waiting to "feel like" doing something before you do it. the feeling comes back after you act, not before. you're waiting for a signal that won't show up on its own.
+**What you might not see:** going numb doesn't mean you're a bad dad. it's often what's left after pushing everything down for a long time. you turned the volume down on the hard stuff, and the good stuff went quiet with it. here's the trap. you're waiting to feel like yourself before you do anything about it. it usually works the other way around. you do one small thing, flat as you are, and the feeling shows up later.
 
-**3 daily non-negotiables:**
-1. one real thing a day. ten minutes on something that's yours. not the family's, not work's. a walk, a record, a page. small. yours.
+**Do this first:**
+- quiet: take ten minutes today for something you liked before you were a dad. a record, a walk, a few pages, shooting hoops. you don't have to enjoy it. you just have to do it.
+- baby: ten free minutes won't show up on their own with a baby, so attach it to something you already do. put on an album you loved before kids while you wash the bottles or push the stroller. you don't have to enjoy it. you just have to do it.
+- kid: you may not get ten free minutes, so attach it to something you already do. put on an album you loved before kids while you do the dishes or make lunches. you don't have to enjoy it. you just have to do it.
+
+**3 daily habits:**
+1. one real thing a day. ten minutes on something that's yours. not the family's, not work's. a walk, a record, a page. if ten free minutes don't exist, attach it to a chore: your music while you wash the bottles counts.
 2. name one thing you felt, out loud or written, once a day. not to fix it. just to prove the wiring still works.
 3. fifteen minutes undistracted with your kid, phone in another room. presence is a muscle. start small enough that you'll actually do it.
 
 **Share line:** i got the Ghost. which dad are you?
 
----
+### the Engine
 
-### the Engine — output depletion
-**Headline:** you never stop, and that's the problem.
+**Headline:** your body's home. your brain's still on shift.
 
-**What's happening:** output depletion. you turned yourself into a productivity machine. your worth got tied to tasks done, and now stopping feels like failing. but engines that never cool down seize up. you're not heading for burnout someday. you're in it. you just move fast enough to outrun the feeling.
+**What you might not see:** getting ahead won't quiet your head, because the list fills back up. unfinished work keeps poking at you until your brain trusts there's a plan for it. so you don't have to finish. you have to decide exactly what you'll pick up next, and when. in one set of studies, people who made a specific plan for an unfinished job stopped having it interrupt them, before they'd done any of it.
 
-**The #1 mistake:** treating rest as a reward you earn after the list is done. the list is never done. rest isn't the prize. it's the maintenance that keeps the engine running.
+**Do this first:**
+- quiet: pick a time to stop work today. five minutes before it, write down the first thing you'll do tomorrow and when you'll do it. then put work away for the night.
+- baby: a set time won't survive a baby, so use a moment instead. before you pick up the baby this evening, write down the first thing you'll do tomorrow and when. then the phone goes in a drawer until the baby's down.
+- kid: a set time may not survive bedtime, so use a moment instead. before you start the bedtime routine, write down the first thing you'll do tomorrow and when. then the phone goes in a drawer, and work stays closed after they're down.
 
-**3 daily non-negotiables:**
-1. one hard stop a day. pick a time. when you hit it, you're done working. the world keeps spinning. test it.
+**3 daily habits:**
+1. one hard stop a day. just before it, write down the first thing you'll do tomorrow and when. then you're done working. if your day won't hold a set time, stop at a moment instead: when you pick up your kid, work is over.
 2. ten minutes of doing nothing productive. no podcast, no learning, no optimizing. just sit. this will feel insane. do it anyway.
 3. write down one thing you did that mattered that wasn't a task. showed up. listened. were there. retrain what counts.
 
 **Share line:** i got the Engine. which dad are you?
 
----
+### the Bouncer
 
-### the Bouncer — regulation depletion
-**Headline:** you're on a hair trigger and you hate it.
+**Headline:** the snap starts hours before you snap.
 
-**What's happening:** regulation depletion. you spend the whole day holding it together, and by the time you're home the tank that controls your reactions is empty. so you snap. then you feel like garbage. then you swear you won't again, and you do. it's not a character flaw. it's a depleted system with no margin left.
+**What you might not see:** it's rarely about the spilled milk. by the time you yell, you've usually been running hot for hours: no food, no break, noise the whole time. trying harder in that moment is the worst place to fix it, so the work moves to earlier in the day. and when you do lose it, what you do next counts. go back and say it plainly: "i yelled. that wasn't okay, and it wasn't your fault. i'm sorry." short, no speech, no "but".
 
-**The #1 mistake:** trying to control the snap in the moment. by then it's too late. the fix isn't more willpower at 6pm. it's refueling the tank earlier so there's something left to draw on.
+**Do this first:**
+- quiet: before you walk into the noise today, stop for ninety seconds. the car, the hallway, the bathroom with the door shut. three slow breaths, and eat something if you haven't. then go in.
+- baby: take ninety seconds before you take over the baby: three slow breaths, and eat something if you haven't. if the crying is getting to you, lay the baby on their back in an empty crib, close the door and step away. ten minutes of crying in a safe crib is okay. go back when you're calm.
+- kid: when they call you tonight, stop outside their door for ninety seconds. three slow breaths, then go in. if you feel it rising in there, say "i need a minute" and step into the hall, or swap with someone if you can.
 
-**3 daily non-negotiables:**
-1. a 90-second reset before you walk in the door. car still in park. three slow breaths. decide who you want to be when you open it. you're not home until you've done it.
+**3 daily habits:**
+1. a 90-second reset before you walk into the noise. the car, the hallway, the bathroom with the door shut. three slow breaths. eat something if you haven't. decide who you want to be when you open the door.
 2. one physical release a day. walk, lift, push-ups, anything that burns off the braced energy your body is holding. the tension has to go somewhere.
-3. when the heat rises, name it: "i'm spiking." that one second buys you a gap. but know what this is — the airbag, not the brakes. habits 1 and 2 are the brakes.
+3. when the heat rises, name it: "i'm spiking." that one second buys you a gap. but know what this is: the airbag, not the brakes. habits 1 and 2 are the brakes.
 
 **Share line:** i got the Bouncer. which dad are you?
 
----
+### the Sleeper
 
-### the Sleeper — physical depletion
-**Headline:** you're worn out, and you've started calling it normal.
+**Headline:** you don't need more willpower. you need one solid stretch.
 
-**What's happening:** physical depletion. the most basic system is offline. you're not getting real rest, so everything else, your patience, your focus, your body, your mood, runs on fumes. you've normalized exhaustion until you think this is just what being a Dad feels like. it's not. you're depleted at the root.
+**What you might not see:** broken sleep can hit your mood harder than short sleep. in one study, after two nights, people who were woken again and again had lost more than twice as much of their good mood as people who slept just as little in one piece. so stop chasing eight hours you can't get right now. go after one stretch nobody interrupts. and if you sleep a full night and still wake up wrecked, or you snore loudly, ask a doctor about sleep apnea. no habit fixes that one.
 
-**The #1 mistake:** treating sleep as the thing that gives when life gets full. maybe that's late-night scrolling. maybe it's a kid who won't sleep. you can't control all of it, so protect the part you can.
+**Do this first:**
+- quiet: tonight, take your twenty minutes right after the kids go down. before the dishes, before the phone. then lights out. a lot of late nights are really about getting some time back, so take it first.
+- baby: split tonight into two shifts, say before 1am and after. whoever's off sleeps in another room if you've got one. can't split it, or you're on your own? go to bed when the baby does and leave the dishes. and if you're nodding off holding the baby, put them in the crib first. a couch or armchair is a dangerous place to fall asleep with them.
+- kid: split the wake-ups tonight: one of you takes everything before 2am, the other takes everything after. on your own? go to bed when your kid does, and leave the dishes. the early hours are your best shot at one solid stretch.
+- shifts: pick the block you'll sleep after your next shift and treat it like night. dark room, phone in another room, and tell everyone at home the exact hours you're not to be woken unless it's an emergency.
 
-**3 daily non-negotiables:**
-1. a hard bedtime, same time every night. pick it, defend it like an appointment, and charge the phone across the room when you hit it. this is the whole game.
-2. the twenty minutes before that bedtime are yours. a book, a shower, the garage, nothing at all. you're not giving up your time. you're moving it in front of the bedtime instead of stealing it from the far side.
-3. ten minutes of daylight and movement in the morning. it sets the clock that runs the whole system. cheap, fast, works.
+**3 daily habits:**
+1. protect one solid stretch of sleep every day. if a kid is up at night, split it into shifts, or go down when they do. if the house is quiet, pick a lights-out and keep it. charge the phone across the room.
+2. twenty minutes that are yours before that stretch starts. a book, a shower, the garage, nothing at all. not the phone. you're not giving up your time, you're taking it first instead of taking it out of your sleep.
+3. ten minutes of daylight and movement after you wake up. it helps set the clock your sleep runs on. cheap, fast, works with a stroller.
 
 **Share line:** i got the Sleeper. which dad are you?
 
----
+### Runner-up lines
 
-### the Steady Dad — no type, no plan
+- ghost + engine: staying busy can be how you avoid noticing the numb part. when you stop and it feels flat, that's not a sign to get back to work.
+- ghost + bouncer: flat most of the day, then a snap that seems to come out of nowhere. it doesn't. you've just stopped noticing the warning signs.
+- ghost + sleeper: being short on sleep can make everything feel flat. fix the sleep first. if you catch up and it's still flat after two weeks, tell a doctor.
+- engine + bouncer: your family gets the leftovers of your workday. a lot of what sets you off is being interrupted, not what they did.
+- engine + sleeper: work runs late, so your own time starts late, so your sleep starts late. fix the start of the evening and the end gets easier.
+- bouncer + sleeper: short sleep makes a short fuse. some of what feels like a temper problem is a sleep problem.
+
+### the Steady Dad
 
 **Headline:** you're doing alright. keep it that way.
 
-**What's happening:** you've got some rest, some patience and some time that's yours. that doesn't happen by accident, and it's easy to lose in a busy month.
+**What you might not see:** you've got some rest, some patience and some time that's yours. it's easy to lose in a busy month, and it usually goes one skipped thing at a time. work out which habit is holding the rest up, and don't let that one be the first to go.
 
-**What to do:** pick the one habit that keeps you steady and protect it this week. then send this to a dad who could use it.
+**Do this first:** you've got something to give right now. pick one dad you know and ask him how he's really doing this week. when he says "fine", ask again.
 
 ---
 
